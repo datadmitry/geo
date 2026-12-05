@@ -9,6 +9,9 @@ import json
 import math
 import re
 import unicodedata
+import zipfile
+import planning
+import metro
 import numpy as np
 import osmium
 from scipy.sparse import coo_matrix
@@ -916,6 +919,11 @@ def main():
             if k in raw and "kerb" in t
         ],
     )
+    annotate_services(pois)
+    data["planning"] = planning.build(pos, net, snap, start, pois, ranking, cells, xy)
+    evidence = json.loads((DATA / "metro-evidence.json").read_text())
+    data["metro"] = metro.extract(DATA / "network.osm.pbf", xy, R, evidence, pois)
+    attach_extra_sources(data)
     make_page(data)
     print(summary, flush=True)
 
@@ -990,6 +998,27 @@ def export(out, ranking, pois, archive):
             )
 
 
+def annotate_services(places):
+    evidence = json.loads((DATA / "service-evidence.json").read_text())
+    for place in places:
+        match = next(
+            (evidence["places"][s] for s in place["source"] if s in evidence["places"]),
+            None,
+        )
+        if match:
+            place["address_evidence"] = {
+                **match,
+                "url": evidence["operator"],
+                "address": evidence["address"],
+            }
+
+
+def attach_extra_sources(data):
+    data["terrain"] = json.load(gzip.open(DATA / "surface.json.gz"))
+    catalogue = json.load(gzip.open(DATA / "metro-crosscheck.json.gz"))
+    metro.crosscheck(data["metro"], catalogue, xy)
+
+
 def make_page(data):
     template = (ROOT / "src/map.html").read_text()
     packed = base64.b64encode(
@@ -1000,7 +1029,23 @@ def make_page(data):
             mtime=0,
         )
     ).decode()
-    (OUT / "map.html").write_text(template.replace("__PACKED_DATA__", packed))
+    for token, name in (
+        ("__PLANNER_JS__", "planner.js"),
+        ("__PLANNING_UI__", "planning-ui.js"),
+    ):
+        template = template.replace(token, (ROOT / "src" / name).read_text())
+    page = OUT / "map.html"
+    page.write_text(template.replace("__PACKED_DATA__", packed))
+    with zipfile.ZipFile(
+        OUT / "moscow-map.zip", "w", zipfile.ZIP_DEFLATED, compresslevel=5
+    ) as z:
+        z.write(page, "map.html")
+        for path in sorted((ROOT / "data/licenses").iterdir()):
+            z.write(path, "licenses/" + path.name)
+        z.writestr(
+            "Прочти.txt",
+            "Распакуйте архив и откройте map.html в браузере. Источники и метод: https://github.com/datadmitry/geo",
+        )
 
 
 if __name__ == "__main__":

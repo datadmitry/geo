@@ -1,0 +1,125 @@
+{
+  "settings": {
+    "budget_rub": 1000000,
+    "unit_rub": 250000,
+    "share": 0.01,
+    "speed_kmh": 3,
+    "trips_per_week": 5,
+    "threshold_min": 15
+  },
+  "origins": 6713,
+  "ranked_points": 31,
+  "result": {
+    "osm_nodes": [
+      "4560015710",
+      "2874666923",
+      "4866656229",
+      "10036285871"
+    ],
+    "cost_rub": 1000000,
+    "people_saving_time": 128.12243999999998,
+    "person_hours_week": 7.537024452952778,
+    "home_shorter": 527,
+    "home_new": 0,
+    "home_before": 21231,
+    "threshold_gains": {
+      "med": 19.37178,
+      "pharm": 5.669600000000001,
+      "food": 0,
+      "bank": 0,
+      "gov": 0,
+      "social": 0
+    }
+  },
+  "steps": [
+    {
+      "osm_nodes": [
+        "4560015710"
+      ],
+      "cost_rub": 250000,
+      "people_saving_time": 47.411500000000004,
+      "person_hours_week": 2.5729610934416667,
+      "home_shorter": 1,
+      "home_new": 0,
+      "home_before": 21231,
+      "threshold_gains": {
+        "med": 0,
+        "pharm": 5.669600000000001,
+        "food": 0,
+        "bank": 0,
+        "gov": 0,
+        "social": 0
+      }
+    },
+    {
+      "osm_nodes": [
+        "4560015710",
+        "2874666923"
+      ],
+      "cost_rub": 500000,
+      "people_saving_time": 85.34825000000001,
+      "person_hours_week": 4.863787549877779,
+      "home_shorter": 455,
+      "home_new": 0,
+      "home_before": 21231,
+      "threshold_gains": {
+        "med": 0,
+        "pharm": 5.669600000000001,
+        "food": 0,
+        "bank": 0,
+        "gov": 0,
+        "social": 0
+      }
+    },
+    {
+      "osm_nodes": [
+        "4560015710",
+        "2874666923",
+        "4866656229"
+      ],
+      "cost_rub": 750000,
+      "people_saving_time": 104.72003000000001,
+      "person_hours_week": 6.550353908227777,
+      "home_shorter": 526,
+      "home_new": 0,
+      "home_before": 21231,
+      "threshold_gains": {
+        "med": 19.37178,
+        "pharm": 5.669600000000001,
+        "food": 0,
+        "bank": 0,
+        "gov": 0,
+        "social": 0
+      }
+    },
+    {
+      "osm_nodes": [
+        "4560015710",
+        "2874666923",
+        "4866656229",
+        "10036285871"
+      ],
+      "cost_rub": 1000000,
+      "people_saving_time": 128.12243999999998,
+      "person_hours_week": 7.537024452952778,
+      "home_shorter": 527,
+      "home_new": 0,
+      "home_before": 21231,
+      "threshold_gains": {
+        "med": 19.37178,
+        "pharm": 5.669600000000001,
+        "food": 0,
+        "bank": 0,
+        "gov": 0,
+        "social": 0
+      }
+    }
+  ],
+  "metro": {
+    "stations": 66,
+    "lines": 8,
+    "marked_station_and_entrance": 11,
+    "documented_without_assistance": 0,
+    "matched_reference": 58
+  }
+}

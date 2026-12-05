@@ -377,6 +377,85 @@
         font-size: 21px;
       }
     }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+    }
+    .tabs button {
+      padding: 7px;
+    }
+    .inputs,
+    .kpis {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .inputs label {
+      font-size: 12px;
+      color: #405b51;
+    }
+    .inputs input {
+      width: 100%;
+      margin: 2px 0 7px;
+    }
+    .kpis {
+      margin: 12px 0;
+    }
+    .stat {
+      padding: 10px;
+      background: #e8f3ec;
+      border-radius: 8px;
+    }
+    .stat strong,
+    .stat small {
+      display: block;
+    }
+    .stat strong {
+      font-size: 22px;
+      color: #16604d;
+    }
+    .stat small {
+      line-height: 1.2;
+    }
+    .card {
+      max-height: 76%;
+      overflow: auto;
+    }
+    .card a,
+    .note a {
+      color: #145d50;
+    }
+    #budgetOut h2 {
+      margin-top: 16px;
+    }
+    #budgetOut table {
+      border-collapse: collapse;
+      font-size: 11px;
+      width: 100%;
+    }
+    #budgetOut td,
+    #budgetOut th {
+      padding: 4px 2px;
+      text-align: right;
+      border-bottom: 1px solid #d5dfd9;
+    }
+    #budgetOut td:first-child,
+    #budgetOut th:first-child {
+      text-align: left;
+    }
+    #budgetOut details {
+      margin: 10px 0;
+    }
+    #budgetPane details {
+      margin: 8px 0;
+    }
+    .entryLinks {
+      margin: 8px 0;
+    }
+    #results > p {
+      padding: 0 12px;
+    }
   </style>
   <header>
     <div class="point"><i class="logo"></i><b>До двери</b></div>
@@ -389,7 +468,9 @@
         <p class="muted">Юго-запад Москвы · срез данных на 5 декабря 2026</p>
         <div class="tabs">
           <button id="placesTab" aria-pressed="true">Места</button
-          ><button id="repairTab" aria-pressed="false">Ремонт</button>
+          ><button id="repairTab" aria-pressed="false">Ремонт</button
+          ><button id="budgetTab" aria-pressed="false">Бюджет</button
+          ><button id="metroTab" aria-pressed="false">Метро</button>
         </div>
       </section>
       <section>
@@ -415,6 +496,136 @@
             маршрутом</label
           >
         </div>
+        <div id="budgetPane" hidden>
+          <h2>Бюджет ремонта</h2>
+          <div class="inputs">
+            <label
+              >Бюджет, ₽<input
+                class="field"
+                id="budget"
+                type="number"
+                step="1"
+                min="0"
+                max="1000000000"
+                value="1000000"
+                required /></label
+            ><label
+              >Цена одной работы, ₽<input
+                class="field"
+                id="unitCost"
+                type="number"
+                step="1"
+                min="1"
+                max="1000000000"
+                value="250000"
+                required
+            /></label>
+          </div>
+          <p class="note">
+            Район расчёта — 10 км. Цены заданы для примера. Введите свою смету.
+          </p>
+          <details>
+            <summary>Сметы отдельных точек</summary>
+            <select
+              id="costGate"
+              aria-label="Точка ремонта"
+              class="field"
+            ></select
+            ><label class="note"
+              >Индивидуальная цена, ₽<input
+                class="field"
+                id="price"
+                type="number"
+                min="1"
+                max="1000000000"
+                step="1"
+                placeholder="Общая цена" /></label
+            ><small>Пустое поле применяет общую цену.</small>
+          </details>
+          <details>
+            <summary>Допущения о поездках</summary>
+            <div class="inputs">
+              <label
+                >Доля жителей, %<input
+                  class="field"
+                  id="share"
+                  type="number"
+                  step="0.01"
+                  min="0.01"
+                  max="100"
+                  value="1"
+                  required /></label
+              ><label
+                >Скорость, км/ч<input
+                  class="field"
+                  id="speed"
+                  type="number"
+                  step="0.1"
+                  min="0.1"
+                  max="15"
+                  value="3"
+                  required /></label
+              ><label
+                >Поездки в неделю<input
+                  class="field"
+                  id="trips"
+                  type="number"
+                  step="0.1"
+                  min="0.1"
+                  max="100"
+                  value="5"
+                  required /></label
+              ><label
+                >До услуги, минут<input
+                  class="field"
+                  id="minutes"
+                  type="number"
+                  step="1"
+                  min="1"
+                  max="180"
+                  value="15"
+                  required
+              /></label>
+            </div>
+            <p class="note">
+              Жители GHSL за 2020 г., сетка 200 м. Доля и частота — сценарные
+              параметры. Поездки в одну сторону поровну распределены между
+              шестью типами услуг. Отдельно считаются новые связи и время на
+              ранее возможных поездках. Цветные квадраты на карте — жилые ячейки
+              с выигрышем.
+            </p>
+          </details>
+          <div id="budgetOut" aria-live="polite"></div>
+        </div>
+        <div id="metroPane" hidden>
+          <h2>Метро без сопровождения</h2>
+          <p class="note">
+            Проверьте конкретный вход, доступ до платформы и посадку. Бирюзовые
+            точки — кандидаты по разметке OSM, серые — сведения неполны,
+            оранжевые — есть ограничение.
+          </p>
+          <select
+            id="stationStatus"
+            class="field"
+            aria-label="Статус доступа в метро"
+          >
+            <option value="">Все станции</option>
+            <option value="candidate">
+              Отмечены доступными станция и вход
+            </option>
+            <option value="documented">
+              Подтверждена посадка без сопровождения
+            </option>
+            <option value="limited">Отмечено ограничение</option>
+            <option value="unknown">Сведений недостаточно</option></select
+          ><input
+            id="stationName"
+            type="search"
+            class="field"
+            placeholder="Найти станцию"
+            aria-label="Название станции"
+          />
+        </div>
         <div id="repairInfo" hidden>
           <h2>Одна точка ремонта</h2>
           <p class="note">
@@ -433,6 +644,11 @@
             ><input id="old" type="checkbox" /> Архив Москвы, исторические
             точки</label
           >
+          <label class="check"
+            ><input id="terrain" type="checkbox" /> Высота поверхности ·
+            Copernicus</label
+          >
+          <p class="note" id="terrainLegend" hidden></p>
           <p class="note">
             Зелёные точки объединяются при отдалении. Оранжевый ромб обозначает
             историческую запись, фиолетовая заливка — население. Исключены
@@ -441,7 +657,36 @@
             Лестницы без явно отмеченного пандуса исключены. Длина маршрута дана
             до привязки к сети. Пунктир показывает привязку.
           </p>
-        <p class="note"><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors, ODbL</a> · <a href="https://docs.overturemaps.org/attribution/">Overture, Meta, Microsoft, Uberall, Foursquare и AllThePlaces</a> · <a href="https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php">GHSL</a> · <a href="https://data.mos.ru/">Открытые данные Москвы</a> · <a href="https://github.com/datadmitry/geo/blob/main/data/README.md">Происхождение данных и лицензии</a></p></details>
+          <p class="note">
+            <a
+              href="https://github.com/datadmitry/geo/blob/main/docs/metro-and-sources.md"
+              >Метро, источники и совместная работа с Яндекс Картами</a
+            >
+            ·
+            <a
+              href="https://yandex.ru/maps-api/docs/constructor/concept/markers_5.html"
+              >Как импортировать KML</a
+            >
+          </p>
+          <p class="note">
+            <a href="https://www.openstreetmap.org/copyright"
+              >© OpenStreetMap contributors, ODbL</a
+            >
+            ·
+            <a href="https://docs.overturemaps.org/attribution/"
+              >Overture, Meta, Microsoft, Uberall, Foursquare и AllThePlaces</a
+            >
+            ·
+            <a
+              href="https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php"
+              >GHSL</a
+            >
+            · <a href="https://data.mos.ru/">Открытые данные Москвы</a> ·
+            <a href="https://github.com/datadmitry/geo/blob/main/data/README.md"
+              >Происхождение данных и лицензии</a
+            >
+          </p>
+        </details>
         <div id="count" aria-live="polite"></div>
       </section>
       <div id="results"></div>
@@ -466,6 +711,9 @@
       <div id="loading" role="status">Открываем карту…</div>
     </div>
   </main>
+  <script>
+    __PLANNER_JS__;
+  </script>
   <script type="application/octet-stream" id="payload">
     __PACKED_DATA__
   </script>
@@ -655,10 +903,11 @@
           if (rd.l > r || rd.r < l || rd.b > t || rd.t < b) continue;
           const w = weight(rd.cl);
           if (rd.cl === "walk") {
-            if (k > .23) line(rd.pts,"#fdfbf4",Math.min(5,Math.max(1,k*2)));
+            if (k > 0.23)
+              line(rd.pts, "#fdfbf4", Math.min(5, Math.max(1, k * 2)));
             continue;
           }
-          if (rd.cl === "building" && k < .30) continue;
+          if (rd.cl === "building" && k < 0.3) continue;
           if (w <= 1.2) {
             ctx.beginPath();
             for (let j = 0; j < rd.pts.length; j++) {
@@ -666,7 +915,12 @@
               if (j) ctx.lineTo(x, y);
               else ctx.moveTo(x, y);
             }
-            ctx.fillStyle = rd.cl === "building" ? "#d2d7cd" : rd.cl === "water" ? "#abd4da" : "#cbdcbd";
+            ctx.fillStyle =
+              rd.cl === "building"
+                ? "#d2d7cd"
+                : rd.cl === "water"
+                  ? "#abd4da"
+                  : "#cbdcbd";
             ctx.fill();
           } else if (w > 2 || k > 0.065)
             line(
@@ -674,6 +928,14 @@
               w >= 5 ? "#ebbf89" : w === 4 ? "#f8e1b4" : "#fffdf4",
               Math.min(11, Math.max(w > 3 ? 1.2 : 0.68, k * (w > 3 ? 10 : 4))),
             );
+        }
+        if ($("terrain").checked) {
+          const [px, py] = transformed([-10000, 10000]);
+          ctx.save();
+          ctx.globalAlpha = 0.48;
+          ctx.imageSmoothingEnabled = false;
+          ctx.drawImage(terrainCanvas, px, py, 20000 * k, 20000 * k);
+          ctx.restore();
         }
         if ($("pop").checked) {
           for (const [x, y, n] of m.population) {
@@ -755,6 +1017,45 @@
             }
             clusters.push({ ...v, size });
           }
+        } else if (tab === "metro") {
+          for (const [ref, pts] of metro.tracks)
+            line(pts, metro.lines[ref].colour, Math.min(5, 2 + k));
+          for (const i of visibleStations) {
+            const st = metro.stations[i];
+            circle(
+              st.p,
+              i === pickedStation ? 8 : 5,
+              statusColors[st.status],
+              "#fff",
+              2,
+            );
+          }
+          if (pickedStation !== null)
+            for (const e of metro.stations[pickedStation].entries.filter(
+              (e) => e.usable,
+            ))
+              circle(e.p, 4, "#fff", "#007e94", 2);
+        } else if (tab === "budget") {
+          for (const i of influence) {
+            const [x, y] = pm.cells[i];
+            const [px, py] = transformed([
+              Math.floor(x / 200) * 200,
+              Math.floor(y / 200) * 200 + 200,
+            ]);
+            ctx.fillStyle = "#198a7355";
+            ctx.fillRect(px, py, k * 200, k * 200);
+          }
+          for (const a of m.repairs) circle(a.point, 3, "#a4aaa2");
+          funded.forEach((j, i) => {
+            const a = m.repairs[j];
+            circle(a.point, 9, "#a84828", "#fff", 2);
+            const [x, y] = transformed(a.point);
+            ctx.font = "bold 10px Arial";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillStyle = "white";
+            ctx.fillText(String(i + 1), x, y);
+          });
         } else {
           for (let j = m.repairs.length - 1; j >= 0; j--) {
             let a = m.repairs[j];
@@ -986,6 +1287,49 @@
             node("p", "Пунктир у развилки — путь в другом сценарии.", "note"),
           );
         }
+        if (p.address_evidence) {
+          const ev = p.address_evidence;
+          c.append(
+            node(
+              "p",
+              ev.disputed
+                ? "Адрес требует проверки. Точка в " +
+                    ev.gap_m +
+                    " м от контура здания МФЦ и исключена из бюджетного расчёта."
+                : "Координата внутри контура здания МФЦ. Доступность двери требует отдельной проверки.",
+              "note",
+            ),
+            external(ev.address, ev.url),
+          );
+        }
+        const links = node("p", undefined, "entryLinks");
+        links.append(
+          external("Точка в Яндекс Картах", yaPoint(p.entry_point)),
+          document.createTextNode(" · "),
+          external("Сравнить пеший маршрут", yaRoute(p.entry_point)),
+        );
+        c.append(
+          links,
+          node(
+            "small",
+            "Яндекс пересчитает путь между переданными точками по своей карте.",
+          ),
+        );
+        if (route.length)
+          c.append(
+            button("Скачать путь KML", () =>
+              saveKml(
+                p.name,
+                [],
+                [[0, 0], ...route.slice().reverse()],
+                late
+                  ? "Позднее обнаружение"
+                  : after
+                    ? "После ремонта"
+                    : "До ремонта",
+              ),
+            ),
+          );
         if (zoom) fit([[0, 0], p.entry_point, ...route]);
         else draw();
       }
@@ -1015,7 +1359,11 @@
         link.href = "https://www.openstreetmap.org/node/" + a.osm;
         link.target = "_blank";
         link.rel = "noopener";
-        c.append(link);
+        c.append(
+          link,
+          document.createTextNode(" · "),
+          external("Точка в Яндекс Картах", yaPoint(a.point)),
+        );
         if (j === 0 && bestExample() !== undefined)
           c.append(
             document.createElement("br"),
@@ -1101,8 +1449,14 @@
         $("placesTab").setAttribute("aria-pressed", mode === "place");
         $("repairTab").setAttribute("aria-pressed", mode === "repair");
         $("filters").hidden = mode !== "place";
-        $("repairInfo").hidden = mode === "place";
-        filter();
+        $("budgetTab").setAttribute("aria-pressed", mode === "budget");
+        $("metroTab").setAttribute("aria-pressed", mode === "metro");
+        $("repairInfo").hidden = mode !== "repair";
+        $("budgetPane").hidden = mode !== "budget";
+        $("metroPane").hidden = mode !== "metro";
+        if (mode === "budget") calculateBudget();
+        else if (mode === "metro") filterMetro();
+        else filter();
         overview();
       }
       for (const [key, val] of Object.entries(m.categories)) {
@@ -1123,6 +1477,8 @@
       $("pop").onchange = $("old").onchange = draw;
       $("placesTab").onclick = () => changeTab("place");
       $("repairTab").onclick = () => changeTab("repair");
+      $("budgetTab").onclick = () => changeTab("budget");
+      $("metroTab").onclick = () => changeTab("metro");
       $("compare").disabled = !top;
       $("compare").onclick = () => showRepair(0);
       function zoom(f, x = W / 2, y = H / 2) {
@@ -1168,12 +1524,31 @@
               showPlace(hit.i);
             } else zoom(2.2, x, y);
           }
+        } else if (tab === "metro") {
+          const hit = visibleStations
+            .map((i) => {
+              const [px, py] = transformed(metro.stations[i].p);
+              return [Math.hypot(px - x, py - y), i];
+            })
+            .sort((a, b) => a[0] - b[0])[0];
+          if (hit && hit[0] < 14) stationCard(hit[1]);
         } else {
-          let j = m.repairs.findIndex((a) => {
+          let j = (
+            tab === "budget"
+              ? [
+                  ...funded.map((i) => m.repairs[i]),
+                  ...m.repairs.filter((_, i) => !funded.includes(i)),
+                ]
+              : m.repairs
+          ).find((a) => {
             let p = transformed(a.point);
             return Math.hypot(p[0] - x, p[1] - y) < 10;
           });
-          if (j >= 0) showRepair(j);
+          if (j) {
+            const i = m.repairs.indexOf(j);
+            if (tab === "budget") budgetCard(i);
+            else showRepair(i);
+          }
         }
       };
       function resize() {
@@ -1186,6 +1561,7 @@
         if (!k) overview();
         draw();
       }
+      __PLANNING_UI__;
       new ResizeObserver(resize).observe(cv);
       resize();
       filter();

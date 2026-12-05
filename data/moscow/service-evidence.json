@@ -1,0 +1,10 @@
+{
+  "checked": "2026-12-05",
+  "address": "Москва, улица Академика Волгина, дом 25, корпус 1",
+  "operator": "https://www.mos.ru/upload/newsfeed/newsfeed/SPISOK_kyrsi.pdf",
+  "building": "https://www.openstreetmap.org/way/29265310",
+  "places": {
+    "ov:08d58c17-36ca-42e9-bb06-58c7bdf91b40": {"gap_m":0,"disputed":false},
+    "n3077821383": {"gap_m":551,"disputed":true}
+  }
+}

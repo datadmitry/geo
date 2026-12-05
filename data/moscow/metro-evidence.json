@@ -1,0 +1,11 @@
+{
+  "checked": "2026-12-05",
+  "operator": "https://www.mosmetro.ru/passengers/services/accessibility-center/accessibility",
+  "notes": {
+    "4737155708": {"year": 2017, "scope":"platform", "text":"При обследовании авторы прошли от улицы до платформы с использованием двух лифтов.", "url":"https://tr.ru/node/2535"},
+    "4737155709": {"year": 2017, "scope":"platform", "text":"Авторы описали путь от платформы через турникеты к обеим сторонам Ломоносовского проспекта.", "url":"https://tr.ru/node/2535"},
+    "4737155710": {"year": 2017, "scope":"restriction", "text":"При обследовании один из лифтов был закрыт. Актуальность этого ограничения неизвестна.", "url":"https://tr.ru/node/2535"},
+    "3224593379": {"year":2017,"scope":"platform","text":"Авторы описали путь к чётной стороне Ленинского проспекта и ограничения на противоположной стороне.", "url":"https://tr.ru/node/2535"}
+  },
+  "independent_journeys": []
+}
