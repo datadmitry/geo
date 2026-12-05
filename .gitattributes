@@ -1,1 +1,7 @@
 *.pdf binary
+*.pbf binary
+*.gz binary
+*.mp4 binary
+*.png binary
+results/moscow/map.html -diff
+results/**/*.csv text eol=lf

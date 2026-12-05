@@ -1,0 +1,124 @@
+{
+  "retrieved": "2026-12-05",
+  "region": "Project Sidewalk 37 · First Hill",
+  "buffer_bbox_wsen": [
+    -122.334,
+    47.602,
+    -122.313,
+    47.617
+  ],
+  "layers": {
+    "ramps": {
+      "file": "ramps.json.gz",
+      "records": 1835,
+      "sha256": "3851b9cb165afe016038fb27d024ca8f2a2464b20d207de5ea5fa65ea605e433",
+      "urls": [
+        "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Curb_Ramps_CDL/FeatureServer/0/query?f=geojson&where=1%3D1&geometry=-122.334%2C47.602%2C-122.313%2C47.617&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&outFields=UNITID%2CCOMPKEY%2CCURRENT_STATUS%2CCONDITION%2CINSTALL_DATE%2CVERIFICATION_DATE%2CUNITDESC%2CADA_COMPLIANT"
+      ]
+    },
+    "walks": {
+      "file": "walks.json.gz",
+      "records": 1098,
+      "sha256": "407f16c8339e3aa09196d67dc88e3a3b7346737de24ba242124b03fc14e2a9b8",
+      "urls": [
+        "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Sidewalks_CDL/FeatureServer/0/query?f=geojson&where=1%3D1&geometry=-122.334%2C47.602%2C-122.313%2C47.617&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&outFields=UNITID%2CCURRENT_STATUS%2CCONDITION%2CSW_WIDTH%2CSURFTYPE"
+      ]
+    },
+    "crosswalks": {
+      "file": "crosswalks.json.gz",
+      "records": 568,
+      "sha256": "3c6f6a18eec7a74ac7211b68f5d36ec7f108fd6780b719937644839ffa69460b",
+      "urls": [
+        "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Marked_Crosswalks_CDL/FeatureServer/0/query?f=geojson&where=1%3D1&geometry=-122.334%2C47.602%2C-122.313%2C47.617&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&outFields=UNITID%2CCURRENT_STATUS%2CUNITDESC%2CMARKING_TYPE"
+      ]
+    },
+    "stairs": {
+      "file": "stairs.json.gz",
+      "records": 8,
+      "sha256": "d07cc379f8960af80cf02e472e635992dece8fc8b46d65bd80bf05ea439d36aa",
+      "urls": [
+        "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Stairways_CDL/FeatureServer/0/query?f=geojson&where=1%3D1&geometry=-122.334%2C47.602%2C-122.313%2C47.617&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&outFields=UNITID%2CCURRENT_STATUS%2CUNITDESC_SEG"
+      ]
+    },
+    "stops": {
+      "file": "stops.json.gz",
+      "records": 263,
+      "sha256": "d75cdfab4e5975a48dda55deb408848941442b4b21a3bb32b8192cb91bba81af",
+      "urls": [
+        "https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/TRANSITSTOP_POINT_2648/FeatureServer/0/query?f=geojson&where=1%3D1&geometry=-122.334%2C47.602%2C-122.313%2C47.617&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&outFields=STOP_ID%2CSTOP_STATUS%2CCURRENT_NEXT_CODE%2CON_STREET_NAME%2CCF_CROSS_STREETNAME"
+      ]
+    },
+    "blocks": {
+      "file": "blocks.json.gz",
+      "records": 307,
+      "sha256": "b599a40bd1bbea599799ac0c1fddfc26c90f57d119a05252c85ee9dff074f989",
+      "urls": [
+        "https://services.arcgis.com/bCYnGqM4FMTBSjd1/ArcGIS/rest/services/saep_block20/FeatureServer/0/query?f=geojson&where=1%3D1&geometry=-122.334%2C47.602%2C-122.313%2C47.617&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID20%2CINTPTLAT%2CINTPTLON%2CPL_Pop2020%2CPOP2026"
+      ]
+    },
+    "regions": {
+      "file": "regions.json.gz",
+      "records": 1,
+      "sha256": "c8b5d617c4bf4573599359fe39030533ecbf1ecdecb724c92a34e2294c931f30",
+      "urls": [
+        "https://sidewalk-sea.cs.washington.edu/v3/api/regions"
+      ]
+    },
+    "clusters": {
+      "file": "clusters.json.gz",
+      "records": 4014,
+      "sha256": "9ddf5f8193fe8c412d24da935318c69f400c7197fb9f4682613557e97e652b70",
+      "urls": [
+        "https://sidewalk-sea.cs.washington.edu/v3/api/labelClusters?bbox=-122.334,47.602,-122.313,47.617"
+      ]
+    },
+    "places": {
+      "file": "places.json.gz",
+      "records": 74,
+      "sha256": "d7f94cf547bd314f4540a470cb72925560a478926808c15a7da66bb37de839c5",
+      "urls": [
+        "https://sidewalk-sea.cs.washington.edu/v3/api/places?regionId=37"
+      ]
+    },
+    "streets": {
+      "file": "streets.json.gz",
+      "records": 160,
+      "sha256": "5f127f144ebc5d04b157ee3a6edb2c9038fdfd5f8fff0f7af056d9dd41436e49",
+      "urls": [
+        "https://sidewalk-sea.cs.washington.edu/v3/api/streets?regionId=37"
+      ]
+    },
+    "closures": {
+      "file": "closures.json.gz",
+      "records": 956,
+      "sha256": "383a5ecab9bbc1e8b528c7acf3e3f3660da0ddb69ba0ac122653302e4159c555",
+      "urls": [
+        "https://sidewalk-sea.cs.washington.edu/v3/api/sidewalkPresence?bbox=-122.334,47.602,-122.313,47.617"
+      ]
+    },
+    "osm": {
+      "file": "osm.json.gz",
+      "records": 42640,
+      "sha256": "18fbabb2fda533a1a57c661f09c86f02f5580280341b9cb111480ec7a975adc9",
+      "urls": [
+        "https://api.openstreetmap.org/api/0.6/map?bbox=-122.334,47.602,-122.327,47.607",
+        "https://api.openstreetmap.org/api/0.6/map?bbox=-122.334,47.607,-122.327,47.612",
+        "https://api.openstreetmap.org/api/0.6/map?bbox=-122.334,47.612,-122.327,47.617",
+        "https://api.openstreetmap.org/api/0.6/map?bbox=-122.327,47.602,-122.32,47.607",
+        "https://api.openstreetmap.org/api/0.6/map?bbox=-122.327,47.607,-122.32,47.612",
+        "https://api.openstreetmap.org/api/0.6/map?bbox=-122.327,47.612,-122.32,47.617",
+        "https://api.openstreetmap.org/api/0.6/map?bbox=-122.32,47.602,-122.313,47.607",
+        "https://api.openstreetmap.org/api/0.6/map?bbox=-122.32,47.607,-122.313,47.612",
+        "https://api.openstreetmap.org/api/0.6/map?bbox=-122.32,47.612,-122.313,47.617"
+      ]
+    },
+    "ghsl": {
+      "file": "ghsl.json.gz",
+      "records": 450,
+      "sha256": "dbbefcf3dc4f9a77e72dbf6100a0e811fe58b1a30ac3933c5a102c4164651499",
+      "urls": [
+        "https://jrc-ghsl.s3.eu-central-1.amazonaws.com/ghs-pop/r2023a/4326/3asec/2020/GHS_POP_E2020_GLOBE_R2023A_4326_3ss_V1_0.tif"
+      ]
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "retrieved": "2026-12-05",
+  "origin_wgs84_lon_lat": [
+    37.500928,
+    55.639864
+  ],
+  "radius_m": 10000,
+  "graph_radius_m": 11400,
+  "osm_bbox_wsen": [
+    37.319,
+    55.537,
+    37.683,
+    55.742
+  ],
+  "layers": {
+    "network": {
+      "file": "network.osm.pbf",
+      "release": "Geofabrik 2026-12-04",
+      "urls": [
+        "https://download.geofabrik.de/russia/central-fed-district/central-fed-district-261204.osm.pbf"
+      ],
+      "bytes": 23653265,
+      "sha256": "41d6810d4a2a8294b0ae4fb1b6ea2c1aad65df2ac9a18b7fd4555c4b87b5c0cd"
+    },
+    "overture": {
+      "file": "overture.json.gz",
+      "release": "2026-11-18.0",
+      "urls": [
+        "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-11-18.0/theme=places/type=place/part-00014-7dfad6f5-bf36-5e3f-b949-220c653f97d4-c000.zstd.parquet"
+      ],
+      "bytes": 1965208,
+      "sha256": "58274c7dec627161f0832c9dfdb9892ca623efe79d3c8e0021c8064ace68d641",
+      "records": 23622
+    },
+    "ghsl": {
+      "file": "ghsl.json.gz",
+      "release": "GHS-POP R2023A, epoch 2020",
+      "urls": [
+        "https://jrc-ghsl.s3.eu-central-1.amazonaws.com/ghs-pop/r2023a/4326/3asec/2020/GHS_POP_E2020_GLOBE_R2023A_4326_3ss_V1_0.tif"
+      ],
+      "bytes": 337213,
+      "sha256": "e38b21ec0e1e6fcaebbfcef0ab7ac9d55a3805efb90f2889a330a28d8f9df051",
+      "records": 52793
+    },
+    "mos-archive": {
+      "file": "mos-archive.json.gz",
+      "release": "2013–2014",
+      "urls": [
+        "https://gis-lab.info/data/mos.ru/503_shp.7z",
+        "https://gis-lab.info/data/mos.ru/752_shp.7z",
+        "https://gis-lab.info/data/mos.ru/624_norm.7z",
+        "https://gis-lab.info/data/mos.ru/599_norm.7z"
+      ],
+      "bytes": 73407,
+      "sha256": "f100ff0dda40fe81e72a388c8b831e3f725b26f82f7bf781249ac42f0da307ac",
+      "records": 2500
+    }
+  }
+}

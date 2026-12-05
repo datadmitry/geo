@@ -1,0 +1,1199 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><meta name="theme-color" content="#113c34" /><link
+    rel="icon"
+    href="data:,"
+  /><title>До двери · Москва</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #173b34;
+      background: #f7f8f3;
+      font:
+        15px/1.45 Inter,
+        Arial,
+        sans-serif;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit;
+    }
+    button,
+    select {
+      cursor: pointer;
+    }
+    button {
+      background: white;
+      border: 1px solid #c6d1c9;
+      border-radius: 8px;
+      padding: 7px 12px;
+    }
+    button:hover,
+    select:hover {
+      border-color: #17715e;
+    }
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #ec8c2f;
+      outline-offset: 2px;
+    }
+    button[aria-pressed="true"] {
+      background: #166a57;
+      color: white;
+      border-color: #166a57;
+    }
+    button:disabled {
+      opacity: 0.5;
+    }
+    header {
+      background: #123e35;
+      color: white;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 25px;
+      gap: 12px;
+    }
+    header b {
+      font-size: 25px;
+      letter-spacing: -0.05em;
+    }
+    header small {
+      font-size: 13px;
+      color: #c5dcd2;
+    }
+    header .point {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo {
+      border: 2px solid #b6de8f;
+      border-radius: 50% 50% 50% 3px;
+      width: 26px;
+      height: 26px;
+      transform: rotate(-45deg);
+      display: grid;
+      place-items: center;
+    }
+    .logo:before {
+      content: "";
+      background: #b6de8f;
+      border-radius: 50%;
+      width: 7px;
+      height: 7px;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 345px minmax(0, 1fr);
+      height: calc(100dvh - 64px);
+      min-height: 450px;
+    }
+    aside {
+      background: #fff;
+      overflow: auto;
+      z-index: 2;
+      border-right: 1px solid #cdd7cb;
+    }
+    section {
+      padding: 18px 20px;
+      border-bottom: 1px solid #e0e5df;
+    }
+    h1 {
+      font-size: 25px;
+      letter-spacing: -0.045em;
+      line-height: 1.13;
+      margin: 0 0 7px;
+    }
+    h2 {
+      font-size: 17px;
+      margin: 0 0 9px;
+    }
+    p {
+      margin: 6px 0;
+    }
+    .muted,
+    .note,
+    small {
+      font-size: 12px;
+      color: #526960;
+    }
+    .tabs,
+    .radii {
+      display: flex;
+      gap: 5px;
+    }
+    .tabs {
+      margin-top: 14px;
+    }
+    .tabs button {
+      flex: 1;
+      font-weight: 600;
+    }
+    .radii button {
+      padding: 4px 10px;
+    }
+    .field {
+      display: block;
+      width: 100%;
+      margin-top: 9px;
+      padding: 8px 10px;
+      border: 1px solid #bdc9c0;
+      border-radius: 7px;
+      background: white;
+    }
+    #results {
+      padding: 0 9px 16px;
+    }
+    .row {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: 0;
+      border-bottom: 1px solid #e3e8e2;
+      border-radius: 0;
+      padding: 10px 11px;
+      background: transparent;
+    }
+    .row:hover,
+    .row.sel {
+      background: #e8f3eb;
+    }
+    .row strong {
+      display: block;
+      font-size: 14px;
+      line-height: 1.23;
+    }
+    .row span {
+      display: block;
+      font-size: 12px;
+      color: #586b63;
+      margin-top: 3px;
+    }
+    #count {
+      margin: 12px 0 0;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .stage {
+      position: relative;
+      overflow: hidden;
+      background: #e8ece4;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: grab;
+    }
+    canvas:active {
+      cursor: grabbing;
+    }
+    .tools {
+      position: absolute;
+      right: 13px;
+      top: 15px;
+      display: grid;
+      gap: 4px;
+    }
+    .tools button {
+      font-weight: bold;
+      font-size: 17px;
+      min-width: 40px;
+      background: #fffffff5;
+    }
+    .key {
+      position: absolute;
+      left: 15px;
+      top: 15px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 11px;
+      border: 1px solid #d5dfd1;
+      background: #fffffff5;
+      border-radius: 7px;
+      font-size: 12px;
+      pointer-events: none;
+    }
+    .pin {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #102e27;
+      border: 2px solid #b6de8f;
+    }
+    .card {
+      position: absolute;
+      left: 18px;
+      bottom: 40px;
+      width: min(410px, calc(100% - 36px));
+      padding: 16px 18px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 22px #19372929;
+      border: 1px solid #d6ded4;
+    }
+    .card h2 {
+      margin: 2px 25px 6px 0;
+      font-size: 19px;
+      line-height: 1.2;
+    }
+    .close {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      border: 0;
+      font-size: 18px;
+      padding: 0 5px;
+    }
+    .card .km {
+      font-size: 23px;
+      font-weight: bold;
+      color: #126957;
+    }
+    .card a,
+    .note a {
+      color: #10624d;
+    }
+    .attr {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #f8faf2ed;
+      color: #41574b;
+      font-size: 10px;
+      padding: 4px 12px;
+      pointer-events: none;
+    }
+    .check {
+      display: block;
+      font-size: 13px;
+      margin: 5px 0;
+    }
+    .check input {
+      accent-color: #147159;
+      vertical-align: middle;
+    }
+    .action {
+      margin: 6px 4px 2px 0;
+      color: #125a49;
+      font-weight: 600;
+    }
+    details {
+      font-size: 13px;
+      margin-top: 9px;
+    }
+    summary {
+      cursor: pointer;
+    }
+    .scale {
+      position: absolute;
+      right: 14px;
+      bottom: 29px;
+      font-size: 11px;
+      text-align: center;
+      border-bottom: 2px solid #41574b;
+      color: #294939;
+      pointer-events: none;
+    }
+    #loading {
+      position: absolute;
+      inset: 30% auto auto 50%;
+      background: #fff;
+      padding: 16px;
+      border-radius: 8px;
+      transform: translateX(-50%);
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 720px) {
+      header {
+        height: 48px;
+        padding: 0 12px;
+      }
+      header b {
+        font-size: 21px;
+      }
+      header small {
+        font-size: 10px;
+      }
+      .point {
+        gap: 6px !important;
+      }
+      main {
+        height: auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .stage {
+        order: -1;
+        height: 52dvh;
+        min-height: 290px;
+        position: sticky;
+        top: 0;
+        z-index: 3;
+      }
+      aside {
+        overflow: visible;
+      }
+      .key {
+        top: 8px;
+        left: 8px;
+      }
+      .card {
+        left: 7px;
+        bottom: 23px;
+        padding: 8px 11px;
+        width: calc(100% - 66px);
+        max-height: 70%;
+        overflow: auto;
+      }
+      .card h2 {
+        font-size: 16px;
+      }
+      .card .km {
+        font-size: 17px;
+      }
+      section {
+        padding: 12px 16px;
+      }
+      h1 {
+        font-size: 21px;
+      }
+    }
+  </style>
+  <header>
+    <div class="point"><i class="logo"></i><b>До двери</b></div>
+    <small>Москва · 55.639864, 37.500928</small>
+  </header>
+  <main>
+    <aside>
+      <section>
+        <h1>Маршруты от точки</h1>
+        <p class="muted">Юго-запад Москвы · срез данных на 5 декабря 2026</p>
+        <div class="tabs">
+          <button id="placesTab" aria-pressed="true">Места</button
+          ><button id="repairTab" aria-pressed="false">Ремонт</button>
+        </div>
+      </section>
+      <section>
+        <div id="filters">
+          <h2>Радиус по прямой</h2>
+          <div class="radii">
+            <button data-r="5000">5 км</button
+            ><button data-r="7500">7,5 км</button
+            ><button data-r="10000" aria-pressed="true">10 км</button>
+          </div>
+          <label
+            ><span class="muted">Категория</span
+            ><select id="category" class="field" style="margin-top: 1px">
+              <option value="">Все категории</option>
+            </select></label
+          ><input
+            id="query"
+            class="field"
+            aria-label="Поиск по названию или адресу"
+            placeholder="Название или адрес"
+          /><label class="check"
+            ><input type="checkbox" id="known" /> Только с найденным
+            маршрутом</label
+          >
+        </div>
+        <div id="repairInfo" hidden>
+          <h2>Одна точка ремонта</h2>
+          <p class="note">
+            Для каждого отмеченного высокого бордюра модель повторяет расчёт.
+            Выше стоят точки, открывающие больше ключевых мест. При равенстве
+            выигрывает суммарное сокращение пути.
+          </p>
+          <button id="compare" class="action">Показать лучший сценарий</button>
+        </div>
+        <details>
+          <summary>Слои и качество данных</summary>
+          <label class="check"
+            ><input id="pop" type="checkbox" /> Население GHSL, оценка за 2020
+            г.</label
+          ><label class="check"
+            ><input id="old" type="checkbox" /> Архив Москвы, исторические
+            точки</label
+          >
+          <p class="note">
+            Зелёные точки объединяются при отдалении. Оранжевый ромб обозначает
+            историческую запись, фиолетовая заливка — население. Исключены
+            размеченные уклоны более 8%, ширина менее 80 см, песок, грязь и
+            особо неровное покрытие. У многих дорожек эти свойства неизвестны.
+            Лестницы без явно отмеченного пандуса исключены. Длина маршрута дана
+            до привязки к сети. Пунктир показывает привязку.
+          </p>
+        <p class="note"><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors, ODbL</a> · <a href="https://docs.overturemaps.org/attribution/">Overture, Meta, Microsoft, Uberall, Foursquare и AllThePlaces</a> · <a href="https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php">GHSL</a> · <a href="https://data.mos.ru/">Открытые данные Москвы</a> · <a href="https://github.com/datadmitry/geo/blob/main/data/README.md">Происхождение данных и лицензии</a></p></details>
+        <div id="count" aria-live="polite"></div>
+      </section>
+      <div id="results"></div>
+    </aside>
+    <div class="stage">
+      <canvas
+        id="map"
+        aria-label="Карта пешеходных маршрутов, список мест доступен слева"
+      ></canvas>
+      <div class="key"><i class="pin"></i> Старт · Москва</div>
+      <div class="tools">
+        <button id="plus" aria-label="Приблизить">+</button
+        ><button id="minus" aria-label="Отдалить">−</button
+        ><button id="home" aria-label="Вся зона">⌂</button>
+      </div>
+      <div id="card" class="card" hidden></div>
+      <div id="scale" class="scale"></div>
+      <div class="attr">
+        © OpenStreetMap contributors · Overture Maps и поставщики ·
+        Еврокомиссия, JRC · ОД Москвы / GIS-Lab
+      </div>
+      <div id="loading" role="status">Открываем карту…</div>
+    </div>
+  </main>
+  <script type="application/octet-stream" id="payload">
+    __PACKED_DATA__
+  </script>
+  <script>
+    "use strict";
+    const $ = (id) => document.getElementById(id),
+      node = (tag, txt, cls) => {
+        const a = document.createElement(tag);
+        if (txt !== undefined) a.textContent = txt;
+        if (cls) a.className = cls;
+        return a;
+      };
+    const fmt = (n) => n.toLocaleString("ru-RU"),
+      lengthLabel = (n) =>
+        n == null
+          ? "Путь не найден"
+          : n < 1000
+            ? Math.round(n) + " м"
+            : (n / 1000).toLocaleString("ru-RU", { maximumFractionDigits: 2 }) +
+              " км";
+    (async () => {
+      const bytes = Uint8Array.from(
+        atob($("payload").textContent.trim()),
+        (c) => c.charCodeAt(0),
+      );
+      const m = await new Response(
+        new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip")),
+      ).json();
+      $("payload").remove();
+      const cv = $("map"),
+        ctx = cv.getContext("2d");
+      let W,
+        H,
+        k,
+        cx = 0,
+        cy = 0,
+        rad = 10000,
+        tab = "place",
+        cat = "",
+        q = "",
+        ids = [],
+        visible = 70,
+        selected = null,
+        repair = null,
+        after = false,
+        route = [],
+        clusters = [],
+        frame = 0;
+      const extra = new Map(m.patch?.parents || []),
+        improved = m.patch?.places || {},
+        top = m.repairs[0],
+        places = m.places;
+      const transformed = (v) => [
+          (v[0] - cx) * k + W / 2,
+          H / 2 - (v[1] - cy) * k,
+        ],
+        world = (x, y) => [(x - W / 2) / k + cx, (H / 2 - y) / k + cy];
+      const roads = m.roads
+        .map(([cl, pts]) => {
+          let l = Infinity,
+            r = -Infinity,
+            b = Infinity,
+            t = -Infinity;
+          for (const [x, y] of pts) {
+            l = Math.min(l, x);
+            r = Math.max(r, x);
+            b = Math.min(b, y);
+            t = Math.max(t, y);
+          }
+          return { cl, pts, l, r, b, t };
+        })
+        .sort((a, b) => weight(a.cl) - weight(b.cl));
+      function weight(c) {
+        return (
+          {
+            park: 0,
+            water: 1,
+            building: 1.2,
+            walk: 1.5,
+            residential: 2,
+            unclassified: 2,
+            tertiary: 3,
+            secondary: 4,
+            primary: 5,
+            trunk: 6,
+            motorway: 6,
+          }[c] || 0
+        );
+      }
+      let late = false;
+      let inspected = [],
+        alternate = [];
+      function bestExample() {
+        if (m.example) return m.example.index;
+        const a = Object.keys(improved)
+          .map(Number)
+          .filter((i) => places[i].cat !== "other" && places[i].wc !== "no");
+        a.sort((i, j) => {
+          let diff = (n) =>
+            places[n].length == null ? 1e7 : places[n].length - improved[n][0];
+          return diff(j) - diff(i);
+        });
+        return a[0];
+      }
+      function routeFor(i, useRepair = after, collect = true) {
+        const p = places[i],
+          changed = useRepair && improved[i];
+        if ((changed ? changed[0] : p.length) == null) return [];
+        let n = changed ? changed[1] : p.end;
+        const path = [p.q],
+          source = m.points.length;
+        if (collect) inspected = [];
+        for (let j = 0; n >= 0 && n < source && j < source; j++) {
+          path.push(m.points[n]);
+          if (collect) inspected.push(n);
+          n = useRepair && extra.has(n) ? extra.get(n) : m.parents[n];
+        }
+        if (n !== source) return [];
+        path.push(m.originSnap);
+        return path;
+      }
+      function fit(pts) {
+        let l = Infinity,
+          r = -Infinity,
+          b = Infinity,
+          t = -Infinity;
+        for (const [x, y] of pts) {
+          l = Math.min(l, x);
+          r = Math.max(r, x);
+          b = Math.min(b, y);
+          t = Math.max(t, y);
+        }
+        cx = (l + r) / 2;
+        cy = (b + t) / 2;
+        k = Math.min(
+          (W * 0.84) / Math.max(300, r - l),
+          (H * 0.7) / Math.max(300, t - b),
+          1.2,
+        );
+        draw();
+      }
+      function overview() {
+        cx = cy = 0;
+        k = (Math.min(W, H) * 0.46) / (tab === "place" ? rad : 10000);
+        draw();
+      }
+      function draw() {
+        if (!frame)
+          frame = requestAnimationFrame(() => {
+            frame = 0;
+            paint();
+          });
+      }
+      function line(pts, col, width, dash = []) {
+        if (pts.length < 2) return;
+        ctx.beginPath();
+        for (let i = 0; i < pts.length; i++) {
+          let [x, y] = transformed(pts[i]);
+          if (i) ctx.lineTo(x, y);
+          else ctx.moveTo(x, y);
+        }
+        ctx.setLineDash(dash);
+        ctx.strokeStyle = col;
+        ctx.lineWidth = width;
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      function circle(p, r, c, edge = "", width = 1) {
+        let [x, y] = transformed(p);
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fillStyle = c;
+        ctx.fill();
+        if (edge) {
+          ctx.strokeStyle = edge;
+          ctx.lineWidth = width;
+          ctx.stroke();
+        }
+      }
+      function paint() {
+        if (!W || !k) return;
+        ctx.fillStyle = "#e9ece4";
+        ctx.fillRect(0, 0, W, H);
+        const [l, t] = world(0, 0),
+          [r, b] = world(W, H);
+        for (const rd of roads) {
+          if (rd.l > r || rd.r < l || rd.b > t || rd.t < b) continue;
+          const w = weight(rd.cl);
+          if (rd.cl === "walk") {
+            if (k > .23) line(rd.pts,"#fdfbf4",Math.min(5,Math.max(1,k*2)));
+            continue;
+          }
+          if (rd.cl === "building" && k < .30) continue;
+          if (w <= 1.2) {
+            ctx.beginPath();
+            for (let j = 0; j < rd.pts.length; j++) {
+              let [x, y] = transformed(rd.pts[j]);
+              if (j) ctx.lineTo(x, y);
+              else ctx.moveTo(x, y);
+            }
+            ctx.fillStyle = rd.cl === "building" ? "#d2d7cd" : rd.cl === "water" ? "#abd4da" : "#cbdcbd";
+            ctx.fill();
+          } else if (w > 2 || k > 0.065)
+            line(
+              rd.pts,
+              w >= 5 ? "#ebbf89" : w === 4 ? "#f8e1b4" : "#fffdf4",
+              Math.min(11, Math.max(w > 3 ? 1.2 : 0.68, k * (w > 3 ? 10 : 4))),
+            );
+        }
+        if ($("pop").checked) {
+          for (const [x, y, n] of m.population) {
+            if (x > r || x + 400 < l || y > t || y + 400 < b) continue;
+            let [px, py] = transformed([x, y + 400]);
+            ctx.fillStyle = "rgba(117,67,144," + Math.min(0.6, n / 8000) + ")";
+            ctx.fillRect(px, py, k * 400, k * 400);
+          }
+        }
+        if (k > 0.1) {
+          let used = new Set();
+          ctx.fillStyle = "#5e6f64";
+          ctx.font = "11px Arial";
+          ctx.textAlign = "center";
+          for (const [p, n] of m.roadnames) {
+            if (p[0] < l || p[0] > r || p[1] < b || p[1] > t) continue;
+            let [x, y] = transformed(p),
+              key = Math.floor(x / 160) + "," + Math.floor(y / 48);
+            if (!used.has(n) && !used.has(key)) {
+              ctx.fillText(n, x, y);
+              used.add(n);
+              used.add(key);
+            }
+          }
+        }
+        const [ox, oy] = transformed([0, 0]);
+        ctx.beginPath();
+        ctx.arc(ox, oy, (tab === "place" ? rad : 10000) * k, 0, Math.PI * 2);
+        ctx.setLineDash([5, 6]);
+        ctx.strokeStyle = "#719384";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.setLineDash([]);
+        if ($("old").checked) {
+          ctx.fillStyle = "#cb7438";
+          for (const [p] of m.archive) {
+            if (p[0] < l || p[0] > r || p[1] < b || p[1] > t) continue;
+            let [x, y] = transformed(p);
+            ctx.beginPath();
+            ctx.moveTo(x, y - 3);
+            ctx.lineTo(x + 3, y);
+            ctx.lineTo(x, y + 3);
+            ctx.lineTo(x - 3, y);
+            ctx.fill();
+          }
+        }
+        clusters = [];
+        if (tab === "place") {
+          const bins = new Map(),
+            cell = k > 0.7 ? 14 : 38;
+          for (const i of ids) {
+            const p = places[i].p;
+            if (p[0] < l || p[0] > r || p[1] < b || p[1] > t) continue;
+            let [x, y] = transformed(p),
+              key = Math.floor(x / cell) + "," + Math.floor(y / cell),
+              v = bins.get(key);
+            if (!v) {
+              v = { x: 0, y: 0, n: 0, i };
+              bins.set(key, v);
+            }
+            v.x += x;
+            v.y += y;
+            v.n++;
+          }
+          for (const v of bins.values()) {
+            v.x /= v.n;
+            v.y /= v.n;
+            const size = v.n === 1 ? 3.5 : Math.min(15, 5 + Math.log2(v.n));
+            ctx.beginPath();
+            ctx.arc(v.x, v.y, size, 0, 7);
+            ctx.fillStyle = v.n === 1 ? "#418a70" : "#3e7d69e0";
+            ctx.fill();
+            if (v.n > 1) {
+              ctx.fillStyle = "white";
+              ctx.textAlign = "center";
+              ctx.textBaseline = "middle";
+              ctx.font = "bold 9px Arial";
+              ctx.fillText(v.n, v.x, v.y);
+            }
+            clusters.push({ ...v, size });
+          }
+        } else {
+          for (let j = m.repairs.length - 1; j >= 0; j--) {
+            let a = m.repairs[j];
+            circle(
+              a.point,
+              j === 0 ? 8 : 4,
+              j === 0 ? "#ab452a" : "#cc8361",
+              "#fff",
+              1,
+            );
+          }
+        }
+        if (m.districts && k < 0.32) {
+          let labels = [];
+          ctx.font = "600 12px Arial";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          for (const [p, n, cl] of m.districts) {
+            if (k < 0.1 && cl !== "suburb") continue;
+            let [x, y] = transformed(p),
+              w = ctx.measureText(n).width;
+            if (
+              x < w / 2 ||
+              x > W - w / 2 ||
+              y < 40 ||
+              y > H - 42 ||
+              labels.some(
+                ([u, v, f]) =>
+                  Math.abs(u - x) < (f + w) / 2 + 12 && Math.abs(v - y) < 25,
+              )
+            )
+              continue;
+            labels.push([x, y, w]);
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = "#f9fbf4";
+            ctx.strokeText(n, x, y);
+            ctx.fillStyle = "#3c554b";
+            ctx.fillText(n, x, y);
+          }
+        }
+        if (selected !== null) {
+          const p = places[selected];
+          if (route.length) {
+            line(alternate, "#ab6544", 3, [5, 3]);
+            line(route, "white", 7);
+            line(route, late ? "#ac5129" : after ? "#197953" : "#0a607a", 4);
+            line([p.q, p.entry_point], "#78544a", 2, [3, 3]);
+            line([m.originSnap, [0, 0]], "#78544a", 2, [3, 3]);
+          }
+          circle(p.entry_point, 6, "#fff", "#164c43", 3);
+          if (late && m.example)
+            circle(m.points[m.example.decision], 6, "#ac5129", "#fff", 2);
+        }
+        if (repair !== null)
+          circle(m.repairs[repair].point, 8, "#ce582d", "#fff", 3);
+        circle([0, 0], 7, "#163c31", "#c1ef9d", 3);
+        let scale =
+          [50, 100, 250, 500, 1000, 2000, 5000]
+            .filter((n) => n * k < Math.min(115, W * 0.25))
+            .pop() || 25;
+        $("scale").textContent = lengthLabel(scale);
+        $("scale").style.width = scale * k + "px";
+      }
+      function clearCard() {
+        late = false;
+        selected = null;
+        repair = null;
+        after = false;
+        route = [];
+        $("card").hidden = true;
+        draw();
+      }
+      function openCard() {
+        const c = $("card");
+        c.hidden = false;
+        c.replaceChildren();
+        let close = node("button", "×", "close");
+        close.setAttribute("aria-label", "Закрыть");
+        close.onclick = clearCard;
+        c.append(close);
+        return c;
+      }
+      function button(txt, fn) {
+        let a = node("button", txt, "action");
+        a.onclick = fn;
+        return a;
+      }
+      function showPlace(i, zoom = true, lateMode = false) {
+        late = lateMode && i === m.example?.index;
+        selected = i;
+        const p = places[i],
+          changed = after && improved[i];
+        route = late
+          ? [
+              p.q,
+              ...m.example.path
+                .slice()
+                .reverse()
+                .map((n) => m.points[n]),
+              m.originSnap,
+            ]
+          : routeFor(i);
+        alternate = !late && improved[i] ? routeFor(i, !after, false) : [];
+        if (late) inspected = m.example.path;
+        const c = openCard();
+        c.append(
+          node("small", m.categories[p.cat]),
+          node("h2", p.name),
+          node(
+            "div",
+            lengthLabel(
+              late ? m.example.late_m : changed ? changed[0] : p.length,
+            ),
+            "km",
+          ),
+          node(
+            "p",
+            p.entry + " · " + lengthLabel(p.air) + " по прямой",
+            "note",
+          ),
+        );
+        c.append(
+          node(
+            "p",
+            (p.door_id
+              ? "Выбран вход на контуре здания. "
+              : "Место привязано к ближайшей линии сети. ") +
+              (p.gap ? "От линии до точки " + lengthLabel(p.gap) + ". " : "") +
+              "Доступность объекта по OSM: " +
+              ({
+                yes: "отмечена",
+                limited: "ограничена",
+                no: "указано ограничение",
+              }[p.wc] || "нет сведений") +
+              ".",
+            "note",
+          ),
+        );
+        if (p.door_id)
+          c.append(
+            node(
+              "p",
+              "Доступность выбранного входа: " +
+                ({ yes: "отмечена в OSM", limited: "ограничена" }[p.entry_wc] ||
+                  "нет сведений") +
+                ".",
+              "note",
+            ),
+          );
+        if (route.length && m.crossings) {
+          const ends = [...new Set(inspected)].filter((n) =>
+              Object.hasOwn(m.crossings, n),
+            ),
+            unknown = ends.filter((n) => !m.crossings[n]);
+          c.append(
+            node(
+              "p",
+              "Концы размеченных переходов на пути: " +
+                ends.length +
+                ". Из них без тега kerb: " +
+                unknown.length +
+                ".",
+              "note",
+            ),
+          );
+        }
+        if (p.length == null && !changed)
+          c.append(
+            node(
+              "p",
+              "Причина может быть в разрыве сети, препятствии или удалённой точке привязки.",
+              "note",
+            ),
+          );
+        if (i === m.example?.index) {
+          c.append(
+            node(
+              "p",
+              late
+                ? "В модели человек узнаёт о барьере у начала закрытого участка. Лишний путь при позднем обнаружении: " +
+                    lengthLabel(m.example.late_extra_m) +
+                    "."
+                : after
+                  ? "Сценарий после понижения бордюра."
+                  : "Сценарий сейчас: барьер известен при старте.",
+              "note",
+            ),
+          );
+          if (!late)
+            c.append(
+              button("Обнаружить в пути", () => {
+                after = false;
+                showPlace(i, true, true);
+              }),
+            );
+          else
+            c.append(
+              button("Объезд известен заранее", () => {
+                after = false;
+                showPlace(i);
+              }),
+            );
+        }
+        if (improved[i])
+          c.append(
+            button(
+              after
+                ? "До ремонта · " + lengthLabel(p.length)
+                : "После ремонта · " + lengthLabel(improved[i][0]),
+              () => {
+                after = !after;
+                showPlace(i);
+              },
+            ),
+          );
+        if (alternate.length) {
+          c.append(
+            button("Увеличить объезд", () => {
+              let first = new Set(route.map((p) => p.join(","))),
+                second = new Set(alternate.map((p) => p.join(",")));
+              let diff = [
+                ...route.filter((p) => !second.has(p.join(","))),
+                ...alternate.filter((p) => !first.has(p.join(","))),
+              ];
+              if (diff.length) fit(diff);
+            }),
+          );
+          c.append(
+            node("p", "Пунктир у развилки — путь в другом сценарии.", "note"),
+          );
+        }
+        if (zoom) fit([[0, 0], p.entry_point, ...route]);
+        else draw();
+      }
+      function showRepair(j) {
+        clearCard();
+        repair = j;
+        const a = m.repairs[j],
+          c = openCard();
+        c.append(
+          node(
+            "small",
+            "Сценарий ремонта · " + (j + 1) + " из " + m.repairs.length,
+          ),
+          node("h2", "Бордюр · " + a.landmark),
+          node(
+            "p",
+            "Дополнительных мест: " +
+              fmt(a.opened) +
+              ". Короче стали " +
+              fmt(a.shorter) +
+              " маршрутов. Суммарная экономия " +
+              lengthLabel(a.metres) +
+              ".",
+          ),
+        );
+        const link = node("a", "Исходная отметка OpenStreetMap");
+        link.href = "https://www.openstreetmap.org/node/" + a.osm;
+        link.target = "_blank";
+        link.rel = "noopener";
+        c.append(link);
+        if (j === 0 && bestExample() !== undefined)
+          c.append(
+            document.createElement("br"),
+            button("Маршрут до и после", () => {
+              let i = bestExample();
+              after = false;
+              showPlace(i);
+            }),
+          );
+        fit([a.point, [0, 0]]);
+      }
+      function buildList() {
+        let box = $("results");
+        box.replaceChildren();
+        if (tab === "repair") {
+          m.repairs.slice(0, visible).forEach((a, j) => {
+            let e = node("button", undefined, "row");
+            e.append(
+              node("strong", j + 1 + ". " + a.landmark),
+              node(
+                "span",
+                "Новых мест " +
+                  a.opened +
+                  " · сокращено маршрутов " +
+                  a.shorter,
+              ),
+            );
+            e.onclick = () => showRepair(j);
+            box.append(e);
+          });
+          $("count").textContent =
+            fmt(m.repairs.length) + " точек в радиусе 10 км";
+        } else {
+          ids.slice(0, visible).forEach((i) => {
+            let p = places[i],
+              e = node("button", undefined, "row");
+            e.append(
+              node("strong", p.name),
+              node("span", m.categories[p.cat] + " · " + lengthLabel(p.length)),
+            );
+            e.onclick = () => {
+              after = false;
+              showPlace(i);
+            };
+            box.append(e);
+          });
+          $("count").textContent = "Найдено мест: " + fmt(ids.length);
+        }
+        if (visible < (tab === "place" ? ids.length : m.repairs.length))
+          box.append(
+            button("Показать ещё", () => {
+              visible += 70;
+              buildList();
+            }),
+          );
+      }
+      function filter() {
+        cat = $("category").value;
+        q = $("query").value.trim().toLowerCase().replace(/ё/g, "е");
+        ids = places
+          .map((_, i) => i)
+          .filter((i) => {
+            const p = places[i];
+            return (
+              p.air <= rad &&
+              (!cat || p.cat === cat) &&
+              (!$("known").checked || p.length != null) &&
+              (!q ||
+                (p.name + " " + p.address)
+                  .toLowerCase()
+                  .replace(/ё/g, "е")
+                  .includes(q))
+            );
+          })
+          .sort((i, j) => places[i].air - places[j].air || i - j);
+        visible = 70;
+        clearCard();
+        buildList();
+        draw();
+      }
+      function changeTab(mode) {
+        tab = mode;
+        $("placesTab").setAttribute("aria-pressed", mode === "place");
+        $("repairTab").setAttribute("aria-pressed", mode === "repair");
+        $("filters").hidden = mode !== "place";
+        $("repairInfo").hidden = mode === "place";
+        filter();
+        overview();
+      }
+      for (const [key, val] of Object.entries(m.categories)) {
+        let e = node("option", val);
+        e.value = key;
+        $("category").append(e);
+      }
+      for (const el of document.querySelectorAll("[data-r]"))
+        el.onclick = () => {
+          rad = Number(el.dataset.r);
+          for (const b of document.querySelectorAll("[data-r]"))
+            b.setAttribute("aria-pressed", b === el);
+          filter();
+          overview();
+        };
+      $("category").onchange = $("known").onchange = filter;
+      $("query").oninput = filter;
+      $("pop").onchange = $("old").onchange = draw;
+      $("placesTab").onclick = () => changeTab("place");
+      $("repairTab").onclick = () => changeTab("repair");
+      $("compare").disabled = !top;
+      $("compare").onclick = () => showRepair(0);
+      function zoom(f, x = W / 2, y = H / 2) {
+        let p = world(x, y);
+        k = Math.max(0.012, Math.min(7, k * f));
+        cx = p[0] - (x - W / 2) / k;
+        cy = p[1] + (y - H / 2) / k;
+        draw();
+      }
+      $("plus").onclick = () => zoom(1.7);
+      $("minus").onclick = () => zoom(1 / 1.7);
+      $("home").onclick = overview;
+      cv.onwheel = (e) => {
+        e.preventDefault();
+        zoom(e.deltaY < 0 ? 1.3 : 1 / 1.3, e.offsetX, e.offsetY);
+      };
+      let drag = null;
+      cv.onpointerdown = (e) => {
+        cv.setPointerCapture(e.pointerId);
+        drag = [e.clientX, e.clientY, cx, cy];
+      };
+      cv.onpointermove = (e) => {
+        if (!drag) return;
+        cx = drag[2] - (e.clientX - drag[0]) / k;
+        cy = drag[3] + (e.clientY - drag[1]) / k;
+        draw();
+      };
+      cv.onpointercancel = () => (drag = null);
+      cv.onpointerup = (e) => {
+        if (!drag) return;
+        let click = Math.hypot(e.clientX - drag[0], e.clientY - drag[1]) < 5;
+        drag = null;
+        if (!click) return;
+        const x = e.offsetX,
+          y = e.offsetY;
+        if (tab === "place") {
+          let hit = clusters.find(
+            (v) => Math.hypot(v.x - x, v.y - y) < v.size + 3,
+          );
+          if (hit) {
+            if (hit.n === 1 || k >= 6) {
+              after = false;
+              showPlace(hit.i);
+            } else zoom(2.2, x, y);
+          }
+        } else {
+          let j = m.repairs.findIndex((a) => {
+            let p = transformed(a.point);
+            return Math.hypot(p[0] - x, p[1] - y) < 10;
+          });
+          if (j >= 0) showRepair(j);
+        }
+      };
+      function resize() {
+        W = cv.clientWidth;
+        H = cv.clientHeight;
+        let d = Math.min(devicePixelRatio || 1, 2);
+        cv.width = Math.round(W * d);
+        cv.height = Math.round(H * d);
+        ctx.setTransform(d, 0, 0, d, 0, 0);
+        if (!k) overview();
+        draw();
+      }
+      new ResizeObserver(resize).observe(cv);
+      resize();
+      filter();
+      $("loading").hidden = true;
+    })().catch((err) => {
+      $("loading").textContent =
+        "Не удалось открыть карту. Скачайте HTML целиком и откройте в современном браузере. " +
+        err.message;
+    });
+  </script>
+</html>

@@ -1,0 +1,222 @@
+{
+  "origins": 101,
+  "origin_types": {
+    "stop": 40,
+    "block": 61
+  },
+  "doors": [
+    {
+      "name": "Student Center",
+      "node": 251,
+      "osm": "4238277389",
+      "point": [
+        1203.55,
+        718.97
+      ],
+      "gap": 0.0,
+      "category": "community"
+    },
+    {
+      "name": "Lemieux Library & McGoldrick Learning Commons",
+      "node": 262,
+      "osm": "4238719398",
+      "point": [
+        1160.32,
+        760.2
+      ],
+      "gap": 0.0,
+      "category": "library"
+    },
+    {
+      "name": "Garrand Building",
+      "node": 7196,
+      "osm": "12189121094",
+      "point": [
+        1082.14,
+        954.18
+      ],
+      "gap": 0.0,
+      "category": "education"
+    },
+    {
+      "name": "Loyola Hall",
+      "node": 7184,
+      "osm": "12189121082",
+      "point": [
+        1065.02,
+        837.94
+      ],
+      "gap": 0.0,
+      "category": "education"
+    },
+    {
+      "name": "Casey Building",
+      "node": 47,
+      "osm": "1328076914",
+      "point": [
+        1064.59,
+        896.6
+      ],
+      "gap": 0.0,
+      "category": "education"
+    },
+    {
+      "name": "Jones Pavilion",
+      "node": 7606,
+      "osm": "3404798162",
+      "point": [
+        583.03,
+        887.57
+      ],
+      "gap": 2.2,
+      "category": "health"
+    },
+    {
+      "name": "Harvard Market",
+      "node": 7607,
+      "osm": "2166568584",
+      "point": [
+        974.89,
+        1328.06
+      ],
+      "gap": 4.7,
+      "category": "grocery"
+    },
+    {
+      "name": "Bannan Engineering Building",
+      "node": 105,
+      "osm": "2447537843",
+      "point": [
+        1177.61,
+        830.88
+      ],
+      "gap": 0.0,
+      "category": "education"
+    },
+    {
+      "name": "Pigott Building",
+      "node": 260,
+      "osm": "4238695050",
+      "point": [
+        1169.22,
+        972.24
+      ],
+      "gap": 0.0,
+      "category": "education"
+    },
+    {
+      "name": "Seattle University School of Law",
+      "node": 338,
+      "osm": "4320342806",
+      "point": [
+        1202.76,
+        839.22
+      ],
+      "gap": 0.0,
+      "category": "education"
+    },
+    {
+      "name": "James C. Pigott Pavilion for Leadership",
+      "node": 269,
+      "osm": "4241681605",
+      "point": [
+        1251.73,
+        731.5
+      ],
+      "gap": 0.0,
+      "category": "education"
+    },
+    {
+      "name": "Center for Science and Innovation",
+      "node": 264,
+      "osm": "4238719425",
+      "point": [
+        1266.11,
+        896.19
+      ],
+      "gap": 0.0,
+      "category": "education"
+    }
+  ],
+  "pairs_tested": 406,
+  "od": 1212,
+  "reachable": 864,
+  "gates": {
+    "present": 520,
+    "conflict": 27,
+    "missing": 29,
+    "unknown": 11
+  },
+  "comparison": {
+    "density": {
+      "ids": [
+        "11011536929",
+        "11011536928"
+      ],
+      "opened": 0,
+      "saved_m": 161.8,
+      "conservative": [
+        0,
+        1685.3
+      ]
+    },
+    "near_service": {
+      "ids": [
+        "10927981006",
+        "9576863276"
+      ],
+      "opened": 0,
+      "saved_m": 209.1,
+      "conservative": [
+        0,
+        0.0
+      ]
+    },
+    "best_single": {
+      "ids": [
+        "11013565992",
+        "10927981006"
+      ],
+      "opened": 0,
+      "saved_m": 600.7,
+      "conservative": [
+        0,
+        0.0
+      ]
+    },
+    "exact_pair": {
+      "ids": [
+        "10927981006",
+        "11013565992"
+      ],
+      "opened": 0,
+      "saved_m": 600.7,
+      "conservative": [
+        0,
+        0.0
+      ]
+    }
+  },
+  "unmatched_missing": [
+    13448671,
+    13448676,
+    13448677,
+    13448678,
+    13448679,
+    13448682,
+    13448685,
+    13448689,
+    13448691,
+    13448698,
+    13448700,
+    13448701,
+    13448705,
+    13448706,
+    13448707,
+    13448709,
+    13448711,
+    13448712,
+    13448722,
+    13448723
+  ]
+}

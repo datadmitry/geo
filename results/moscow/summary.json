@@ -1,0 +1,94 @@
+{
+  "radius_m": 10000,
+  "origin": [
+    37.500928,
+    55.639864
+  ],
+  "buffer_m": 11400,
+  "origin_snap_m": 1.95,
+  "destinations": 47242,
+  "connected": 41666,
+  "entrances": 5536,
+  "classified": {
+    "bus": 2838,
+    "other": 23174,
+    "metro": 474,
+    "dine": 4289,
+    "bank": 589,
+    "culture": 1370,
+    "food": 2894,
+    "pharm": 1246,
+    "post": 320,
+    "edu": 2394,
+    "med": 1877,
+    "atm": 425,
+    "gov": 448,
+    "park": 4137,
+    "parking": 43,
+    "wc": 372,
+    "social": 352
+  },
+  "gates": 31,
+  "network_nodes": 380371,
+  "network_edges": 437061,
+  "radii": {
+    "5000": 14403,
+    "7500": 30428,
+    "10000": 47242
+  },
+  "example": {
+    "index": 40078,
+    "name": "Виктория",
+    "category": "food",
+    "before_m": 5124.7,
+    "after_m": 4654.0,
+    "to_barrier_m": 4585.2,
+    "from_barrier_m": 558.3,
+    "late_m": 5143.5,
+    "late_extra_m": 18.8,
+    "decision": 129656
+  },
+  "historic_records": 2500,
+  "historic_nearby": 1354,
+  "top": [
+    {
+      "gate": 4,
+      "opened": 0,
+      "metres": 20047,
+      "shorter": 454,
+      "osm": "2874666923",
+      "point": [
+        -1439.18,
+        3348.13
+      ],
+      "inside": true,
+      "landmark": "улица Академика Анохина"
+    },
+    {
+      "gate": 9,
+      "opened": 0,
+      "metres": 9795,
+      "shorter": 71,
+      "osm": "4866656229",
+      "point": [
+        6575.81,
+        -3245.28
+      ],
+      "inside": true,
+      "landmark": "улица Красного Маяка"
+    },
+    {
+      "gate": 0,
+      "opened": 0,
+      "metres": 858,
+      "shorter": 4,
+      "osm": "487175495",
+      "point": [
+        6879.14,
+        693.82
+      ],
+      "inside": true,
+      "landmark": "Ялтинская улица"
+    }
+  ]
+}

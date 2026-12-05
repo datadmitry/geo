@@ -1,0 +1,32 @@
+{
+  "near_population": {
+    "osm_node": "4866656229",
+    "lon": "37.6055913",
+    "lat": "55.610662",
+    "new_destinations": "0",
+    "shorter_routes": "71",
+    "sum_saved_m": "9795",
+    "population_250m": 8071.8,
+    "nearest_medical_m": 234.3
+  },
+  "near_healthcare": {
+    "osm_node": "13008455287",
+    "lon": "37.5823324",
+    "lat": "55.6809624",
+    "new_destinations": "0",
+    "shorter_routes": "0",
+    "sum_saved_m": "0",
+    "population_250m": 6314.6,
+    "nearest_medical_m": 16.9
+  },
+  "route_effect": {
+    "osm_node": "2874666923",
+    "lon": "37.4780214",
+    "lat": "55.6699915",
+    "new_destinations": "0",
+    "shorter_routes": "454",
+    "sum_saved_m": "20047",
+    "population_250m": 4231.4,
+    "nearest_medical_m": 35.4
+  }
+}
