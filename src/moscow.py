@@ -1102,6 +1102,8 @@ def attach_extra_sources(data):
 
 
 def make_page(data):
+    with gzip.open(ROOT / "data/moscow-city/atlas.json.gz") as f:
+        data["city"] = json.load(f)
     template = (ROOT / "src/map.html").read_text()
     packed = base64.b64encode(
         gzip.compress(
@@ -1115,6 +1117,7 @@ def make_page(data):
         ("__PLANNER_JS__", "planner.js"),
         ("__PLANNING_UI__", "planning-ui.js"),
         ("__ACCESS_UI__", "access-ui.js"),
+        ("__CITY_UI__", "city-ui.js"),
     ):
         template = template.replace(token, (ROOT / "src" / name).read_text())
     page = OUT / "map.html"

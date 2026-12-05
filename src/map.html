@@ -516,6 +516,7 @@
           ><button id="repairTab" aria-pressed="false">Ремонт</button
           ><button id="budgetTab" aria-pressed="false">Бюджет</button
           ><button id="metroTab" aria-pressed="false">Метро</button>
+          <button id="cityTab" aria-pressed="false">Вся Москва</button>
           <button id="zonesTab" aria-pressed="false">Проходимость</button>
           <button id="servicesTab" aria-pressed="false">
             Такси и сопровождение
@@ -524,6 +525,44 @@
         </div>
       </section>
       <section>
+        <div id="cityPane" hidden>
+          <h2>Москва в пределах МКАД</h2>
+          <p>
+            Пунктир обозначает МКАД. Линии транспорта продолжаются до конечных
+            за кольцом.
+          </p>
+          <label
+            >Транспорт<select class="field" id="cityMode">
+              <option value="metro">Метро</option>
+              <option value="mcc">МЦК</option>
+              <option value="mcd">МЦД</option>
+              <option value="">Все три сети</option>
+            </select></label
+          >
+          <label>Линия<select id="cityLine" class="field"></select></label>
+          <input
+            type="search"
+            class="field"
+            id="citySearch"
+            aria-label="Поиск станции в Москве и области"
+            placeholder="Название станции"
+          />
+          <label class="check"
+            ><input type="checkbox" id="cityOutside" /> Только станции за
+            МКАД</label
+          >
+          <p class="note">
+            Здесь показана география всей сети. Расчёт проходимости и ремонта
+            доступен для пилота у исходной точки.
+          </p>
+          <p class="note">
+            <a
+              href="https://github.com/datadmitry/geo/tree/main/data/moscow-city"
+              >Геоданные и таблица станций</a
+            >
+            · <a href="https://transport.mos.ru/metro/map">Схема оператора</a>
+          </p>
+        </div>
         <div id="zonePane" hidden>
           <h2>До ремонта</h2>
           <div class="palette" aria-label="Легенда">
@@ -805,7 +844,7 @@
           </p>
           <button id="compare" class="action">Показать лучший сценарий</button>
         </div>
-        <details>
+        <details id="pilotLayers">
           <summary>Слои и качество данных</summary>
           <label class="check"
             ><input id="pop" type="checkbox" /> Население GHSL, оценка за 2020
@@ -866,7 +905,9 @@
         id="map"
         aria-label="Карта пешеходных маршрутов, список мест доступен слева"
       ></canvas>
-      <div class="key"><i class="pin"></i> Старт · Москва</div>
+      <div class="key">
+        <i class="pin"></i> <span id="cityKey">Старт · Москва</span>
+      </div>
       <div class="tools">
         <button id="plus" aria-label="Приблизить">+</button
         ><button id="minus" aria-label="Отдалить">−</button
@@ -1026,6 +1067,7 @@
         draw();
       }
       function overview() {
+        if (tab === "city") return cityOverview();
         cx = cy = 0;
         k = (Math.min(W, H) * 0.46) / (tab === "place" ? rad : 10000);
         draw();
@@ -1064,6 +1106,7 @@
         }
       }
       function paint() {
+        if (tab === "city") return paintCity();
         if (!W || !k) return;
         ctx.fillStyle = "#e9ece4";
         ctx.fillRect(0, 0, W, H);
@@ -1641,6 +1684,7 @@
         alternate = [];
         tab = mode;
         for (const [name, id] of [
+          ["city", "cityPane"],
           ["zones", "zonePane"],
           ["services", "servicesPane"],
           ["help", "helpPane"],
@@ -1656,7 +1700,16 @@
         $("repairInfo").hidden = mode !== "repair";
         $("budgetPane").hidden = mode !== "budget";
         $("metroPane").hidden = mode !== "metro";
-        if (mode === "help") {
+        document.querySelector("aside h1").textContent =
+          mode === "city" ? "Город и транспорт" : "Маршруты от точки";
+        document.querySelector("aside section .muted").textContent =
+          (mode === "city" ? "Москва и область" : "Юго-запад Москвы") +
+          " · срез данных на 5 декабря 2026";
+        $("cityKey").textContent =
+          mode === "city" ? "МКАД · Москва" : "Старт · Москва";
+        $("pilotLayers").hidden = mode === "city";
+        if (mode === "city") filterCity();
+        else if (mode === "help") {
           $("results").replaceChildren();
           $("count").textContent = "";
         } else if (mode === "services") listServices();
@@ -1692,7 +1745,7 @@
       $("compare").onclick = () => showRepair(0);
       function zoom(f, x = W / 2, y = H / 2) {
         let p = world(x, y);
-        k = Math.max(0.012, Math.min(7, k * f));
+        k = Math.max(tab === "city" ? 0.001 : 0.012, Math.min(7, k * f));
         cx = p[0] - (x - W / 2) / k;
         cy = p[1] + (y - H / 2) / k;
         draw();
@@ -1723,7 +1776,8 @@
         if (!click) return;
         const x = e.offsetX,
           y = e.offsetY;
-        if (tab === "help") {
+        if (tab === "city") cityClick(x, y);
+        else if (tab === "help") {
           if (pickingPoint) useMapPoint(world(x, y));
         } else if (tab === "zones" || tab === "services") {
           accessClick(x, y);
@@ -1776,6 +1830,7 @@
       }
       __PLANNING_UI__;
       __ACCESS_UI__;
+      __CITY_UI__;
       new ResizeObserver(resize).observe(cv);
       resize();
       changeTab("zones");
