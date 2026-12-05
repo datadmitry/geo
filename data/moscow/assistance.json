@@ -1,0 +1,23 @@
+{
+  "checked": "2026-12-05",
+  "facilities": {
+    "w127909765": {
+      "label": "Волновой бассейн в кресле-амфибии",
+      "condition": "Правила «Лужников» предусматривают своего сопровождающего при посещении волнового бассейна в кресле-амфибии. Маркер стоит на здании. Остальные зоны имеют собственные условия.",
+      "url": "https://b5fb196d-74aa-46b3-b0cb-f64e7e5d6f03.selstorage.ru/cms.attachment/bb402d4efbb8947ef31bc2c4e46f3511-original.pdf#page=20"
+    }
+  },
+  "tram": {
+    "label": "Посадка по откидной аппарели",
+    "condition": "Если для посадки нужна откидная аппарель, её приводит в действие водитель. Точка обозначает остановку. Зазор у конкретного вагона и возможность самостоятельной посадки здесь не измерялись.",
+    "url": "https://sop.mosmetro.ru/wp-content/uploads/2023/02/TK-voditeli-tramvai-1.pdf#page=21"
+  },
+  "taxi": "https://taxi.santrans.ru/",
+  "accompaniment": "https://mosmetro.ru/passengers/services/accessibility-center/rules",
+  "booking": "https://www.mosmetro.ru/passengers/services/accessibility-center/form",
+  "bus": {
+    "label": "Посадка в автобус по откидной аппарели",
+    "condition": "Если для посадки нужна выдвижная или откидная аппарель, нажмите кнопку вызова водителя. Точка входит в автобусный маршрут сети «Московский транспорт» или Мосгортранса по данным OSM. Условия посадки без аппарели зависят от остановки и машины.",
+    "url": "https://transport.mos.ru/mostrans/all_news/119500"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "segments": {
+    "red": 31833,
+    "yellow": 27569,
+    "green": 0,
+    "assisted": 0
+  },
+  "sampled_cells": 26554,
+  "routes": {
+    "normal": 41666,
+    "careful": 40885,
+    "verified": 0
+  },
+  "services": {
+    "transport": 2560,
+    "place": 1
+  }
+}

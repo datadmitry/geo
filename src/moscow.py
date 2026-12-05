@@ -10,6 +10,8 @@ import math
 import re
 import unicodedata
 import zipfile
+from datetime import date
+import access
 import planning
 import metro
 import numpy as np
@@ -307,7 +309,7 @@ def keep_walk(t):
     return True
 
 
-def ingest():
+def ingest(survey=None):
     raw = {}
     adjkind = defaultdict(set)
     edges = {}
@@ -339,6 +341,16 @@ def ingest():
             v = xy(o.location.lon, o.location.lat)
             if math.hypot(*v) > 11450:
                 continue
+            if survey is not None:
+                if t.get("wheelchair") == "assisted":
+                    survey.assisted_nodes.add(o.id)
+                    survey.assisted_places.add("n" + str(o.id))
+                if (
+                    t.get("railway") == "tram_stop"
+                    or t.get("tram") == "yes"
+                    and t.get("public_transport") == "platform"
+                ) and math.hypot(*v) <= R:
+                    survey.tram.add("n" + str(o.id))
             if t.get("place") in {"suburb", "quarter", "neighbourhood"} and t.get(
                 "name"
             ):
@@ -434,6 +446,31 @@ def ingest():
                 "residential",
             }:
                 carto.append(["walk", [[round(x), round(y)] for x, y in coords]])
+            if survey is not None:
+                if t.get("wheelchair") == "assisted":
+                    survey.assisted_places.add("w" + str(o.id))
+                if (
+                    (h in WALK or h in MAIN and t.get("foot") in {"yes", "designated"})
+                    and (
+                        h != "cycleway"
+                        or t.get("foot") in {"yes", "designated", "permissive"}
+                    )
+                    and (
+                        h != "service"
+                        or t.get("service") not in {"drive-through", "emergency_access"}
+                    )
+                    and t.get("foot", t.get("access")) not in BAD
+                    and t.get("area") != "yes"
+                    and t.get("indoor") != "yes"
+                ):
+                    survey.way(
+                        t,
+                        ids,
+                        coords,
+                        o.id,
+                        numeric_width(t.get("width:effective") or t.get("width")),
+                        grade(t.get("incline")),
+                    )
             if not keep_walk(t):
                 continue
             crossing = t.get("footway") == "crossing"
@@ -442,14 +479,33 @@ def ingest():
                 va, vb = coords[i], coords[i + 1]
                 if a == b or max(math.hypot(*va), math.hypot(*vb)) > 11400:
                     continue
-                if any(
-                    marks.get(k, {}).get("barrier")
-                    in {"wall", "fence", "turnstile", "stile", "kissing_gate"}
-                    or marks.get(k, {}).get("foot", marks.get(k, {}).get("access"))
-                    in BAD
-                    for k in (a, b)
-                ):
+                blocked = next(
+                    (
+                        k
+                        for k in (a, b)
+                        if marks.get(k, {}).get("barrier")
+                        in {"wall", "fence", "turnstile", "stile", "kissing_gate"}
+                        or marks.get(k, {}).get("foot", marks.get(k, {}).get("access"))
+                        in BAD
+                    ),
+                    None,
+                )
+                if blocked is not None:
+                    if survey is not None:
+                        survey.closed_at_node(blocked, va, vb)
                     continue
+                if survey is not None:
+                    barrier = next(
+                        (
+                            k
+                            for k in (a, b)
+                            if marks.get(k, {}).get("wheelchair") == "no"
+                            and marks[k].get("kerb") != "raised"
+                        ),
+                        None,
+                    )
+                    if barrier is not None:
+                        survey.closed_at_node(barrier, va, vb)
                 raw[a] = va
                 raw[b] = vb
                 mode = 2 if crossing else 1 if street else 0
@@ -459,6 +515,21 @@ def ingest():
                 adjkind[b].add(mode)
         elif o.is_relation():
             t = dict(o.tags)
+            if (
+                survey is not None
+                and t.get("type") == "route"
+                and t.get("route") in {"bus", "trolleybus"}
+                and (
+                    t.get("network") == "Московский транспорт"
+                    or "мосгортранс" in t.get("operator", "").lower()
+                )
+            ):
+                survey.bus.update(
+                    member.type + str(member.ref)
+                    for member in o.members
+                    if member.role.startswith(("stop", "platform"))
+                    and member.type in {"n", "w"}
+                )
             cat = category(t)
             if t.get("type") != "multipolygon" or not cat:
                 continue
@@ -838,7 +909,10 @@ def calculate(pos, graph, start, places, eligible_gates):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    raw, edges, marks, kind, pois, entrances, houses, carto, names, districts = ingest()
+    survey = access.Survey(date(2026, 12, 5))
+    raw, edges, marks, kind, pois, entrances, houses, carto, names, districts = ingest(
+        survey
+    )
     archive = load_other(pois)
     pois = deduplicate(pois, archive)
     keys, index, pos, net, gkeys = make_graph(raw, edges, marks, kind)
@@ -924,6 +998,14 @@ def main():
     evidence = json.loads((DATA / "metro-evidence.json").read_text())
     data["metro"] = metro.extract(DATA / "network.osm.pbf", xy, R, evidence, pois)
     attach_extra_sources(data)
+    data["access"] = access.build(survey, keys, pos, net, start, pois, parents, R)
+    data["access"]["services"] = access.services(survey, pois, DATA)
+    data["access"]["stats"]["services"] = Counter(
+        item["kind"] for item in data["access"]["services"]
+    )
+    (OUT / "access-summary.json").write_text(
+        json.dumps(data["access"]["stats"], ensure_ascii=False, indent=2) + "\n"
+    )
     make_page(data)
     print(summary, flush=True)
 
@@ -1032,6 +1114,7 @@ def make_page(data):
     for token, name in (
         ("__PLANNER_JS__", "planner.js"),
         ("__PLANNING_UI__", "planning-ui.js"),
+        ("__ACCESS_UI__", "access-ui.js"),
     ):
         template = template.replace(token, (ROOT / "src" / name).read_text())
     page = OUT / "map.html"

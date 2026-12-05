@@ -456,6 +456,51 @@
     #results > p {
       padding: 0 12px;
     }
+    .tabs {
+      flex-wrap: wrap;
+    }
+    .tabs #helpTab {
+      border-color: #a64252;
+      color: #7e1839;
+    }
+    .tabs #helpTab[aria-pressed="true"] {
+      background: #803047;
+      color: #fff;
+    }
+    .palette {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      font-size: 12px;
+    }
+    .palette span::before {
+      content: "";
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      background: var(--sw);
+      border-radius: 2px;
+      margin-right: 4px;
+    }
+    #helpPane textarea {
+      resize: vertical;
+      min-height: 84px;
+    }
+    #helpPane button,
+    #servicesPane a {
+      margin: 3px 4px 3px 0;
+    }
+    #helpPane details {
+      margin-top: 14px;
+    }
+    #helpPane output {
+      display: block;
+    }
+    #zonePane,
+    #servicesPane,
+    #helpPane {
+      margin: 0 0 14px;
+    }
   </style>
   <header>
     <div class="point"><i class="logo"></i><b>До двери</b></div>
@@ -471,9 +516,130 @@
           ><button id="repairTab" aria-pressed="false">Ремонт</button
           ><button id="budgetTab" aria-pressed="false">Бюджет</button
           ><button id="metroTab" aria-pressed="false">Метро</button>
+          <button id="zonesTab" aria-pressed="false">Проходимость</button>
+          <button id="servicesTab" aria-pressed="false">
+            Такси и сопровождение
+          </button>
+          <button id="helpTab" aria-pressed="false">Нужна помощь</button>
         </div>
       </section>
       <section>
+        <div id="zonePane" hidden>
+          <h2>До ремонта</h2>
+          <div class="palette" aria-label="Легенда">
+            <span style="--sw: #c73642">Нет проезда от старта</span>
+            <span style="--sw: #e0a715">Трудный участок</span>
+            <span style="--sw: #16804b">Проезд проверен</span>
+            <span style="--sw: #b7419d">Нужна помощь</span>
+            <span style="--sw: #84909a">Данных мало</span>
+          </div>
+          <label
+            >Условия маршрута<select class="field" id="rideProfile">
+              <option value="careful">Объезжать трудные участки</option>
+              <option value="normal">Допускать трудные участки</option>
+              <option value="verified">Только проверенные участки</option>
+            </select></label
+          >
+          <p class="note" id="profileInfo"></p>
+          <button id="sampleRoute">Пример · Аптека 57</button>
+          <label class="check"
+            ><input type="checkbox" id="assistOverlay" />Показать посадку с
+            помощью водителя</label
+          >
+          <p class="note">
+            Выберите место ниже или нажмите на участок карты, чтобы узнать
+            причину цвета. Полосы в квадрате 100 м показывают смесь участков.
+          </p>
+        </div>
+        <div id="servicesPane" hidden>
+          <h2>Социальное такси и сопровождение</h2>
+          <strong>Московское социальное такси</strong>
+          <p>
+            Плановая поездка для зарегистрированных пассажиров. Диспетчер
+            принимает заявки ежедневно с 08:00 до 20:00.
+          </p>
+          <a href="tel:+74951290330">+7 (495) 129-03-30</a> ·
+          <a target="_blank" rel="noopener" href="https://taxi.santrans.ru/"
+            >Заказ и регистрация</a
+          >
+          <p><strong>Центр обеспечения мобильности пассажиров</strong></p>
+          <p>
+            Сопровождение по маршрутам городского транспорта. При заказе укажите
+            станции и тип коляски.
+          </p>
+          <a href="tel:+74956227341">+7 (495) 622-73-41</a> ·
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://www.mosmetro.ru/passengers/services/accessibility-center/form"
+            >Заявка оператору</a
+          >
+          <p class="note">
+            Фиолетовый ромб обозначает конкретный этап, для которого нужен
+            человек. У каждой отметки есть источник.
+          </p>
+          <label
+            >Показать<select class="field" id="assistKind">
+              <option value="">Места и транспорт</option>
+              <option value="place">Места</option>
+              <option value="transport">Транспорт</option>
+            </select></label
+          >
+        </div>
+        <div id="helpPane" hidden>
+          <h2>Передать точку человеку</h2>
+          <p>
+            При разрядке телефона или коляски подготовьте короткое сообщение
+            близкому или знакомому волонтёру. Получателя выберете сами.
+          </p>
+          <label
+            >Что случилось<select class="field" id="incident">
+              <option>Разрядилась коляска</option>
+              <option>Разряжается телефон</option>
+              <option>Нужна помощь с перемещением</option>
+            </select></label
+          >
+          <button id="locate" class="action">Определить мою точку</button>
+          <button id="manualPin">Указать на карте</button>
+          <details id="manualCoords">
+            <summary>Ввести координаты вручную</summary>
+            <label
+              >Широта<input class="field" id="userLat" inputmode="decimal"
+            /></label>
+            <label
+              >Долгота<input class="field" id="userLon" inputmode="decimal"
+            /></label>
+            <button id="useCoords">Использовать координаты</button>
+          </details>
+          <output id="locStatus" aria-live="polite"></output>
+          <div id="outgoing" hidden>
+            <label
+              >Сообщение для отправки<textarea
+                readonly
+                class="field"
+                id="helpText"
+              ></textarea>
+            </label>
+            <button id="shareHelp" class="action">Поделиться</button
+            ><button id="copyHelp">Копировать</button>
+            <a id="smsHelp">Открыть SMS</a>
+            <button id="forgetPoint">Стереть точку</button>
+          </div>
+          <p class="note">
+            Диспетчер проекта пока не подключён. При непосредственной угрозе
+            жизни звоните <a href="tel:112">112</a>.
+          </p>
+          <details id="demoDispatch">
+            <summary>Учебная диспетчерская</summary>
+            <p class="note">
+              Для видеовизитки. Обе роли работают в этом окне, используется
+              фиксированная учебная точка.
+            </p>
+            <output id="dispatchStage" aria-live="polite"></output>
+            <button id="dispatchNext" class="action"></button
+            ><button id="dispatchReset" hidden>Сбросить пример</button>
+          </details>
+        </div>
         <div id="filters">
           <h2>Радиус по прямой</h2>
           <div class="radii">
@@ -498,6 +664,9 @@
         </div>
         <div id="budgetPane" hidden>
           <h2>Бюджет ремонта</h2>
+          <p class="note">
+            Расчёт допускает трудные и непроверенные участки пешеходной сети.
+          </p>
           <div class="inputs">
             <label
               >Бюджет, ₽<input
@@ -629,9 +798,10 @@
         <div id="repairInfo" hidden>
           <h2>Одна точка ремонта</h2>
           <p class="note">
-            Для каждого отмеченного высокого бордюра модель повторяет расчёт.
-            Выше стоят точки, открывающие больше ключевых мест. При равенстве
-            выигрывает суммарное сокращение пути.
+            Базовый профиль допускает неровное покрытие и участки с неизвестной
+            проходимостью. Для каждого отмеченного высокого бордюра модель
+            повторяет расчёт. Выше стоят точки, открывающие больше ключевых
+            мест. При равенстве выигрывает суммарное сокращение пути.
           </p>
           <button id="compare" class="action">Показать лучший сценарий</button>
         </div>
@@ -929,6 +1099,7 @@
               Math.min(11, Math.max(w > 3 ? 1.2 : 0.68, k * (w > 3 ? 10 : 4))),
             );
         }
+        if (tab === "zones") paintZones(l, r, b, t);
         if ($("terrain").checked) {
           const [px, py] = transformed([-10000, 10000]);
           ctx.save();
@@ -1017,6 +1188,10 @@
             }
             clusters.push({ ...v, size });
           }
+        } else if (tab === "services" || tab === "zones") {
+          drawServices();
+        } else if (tab === "help") {
+          if (helpMarker) circle(helpMarker, 8, "#97355f", "#fff", 3);
         } else if (tab === "metro") {
           for (const [ref, pts] of metro.tracks)
             line(pts, metro.lines[ref].colour, Math.min(5, 2 + k));
@@ -1144,6 +1319,7 @@
         return a;
       }
       function showPlace(i, zoom = true, lateMode = false) {
+        if (tab === "zones") return zoneTrip(i, zoom);
         late = lateMode && i === m.example?.index;
         selected = i;
         const p = places[i],
@@ -1193,6 +1369,12 @@
               ".",
             "note",
           ),
+        );
+        c.append(
+          button("Выбрать проходимость маршрута", () => {
+            changeTab("zones");
+            zoneTrip(i, true);
+          }),
         );
         if (p.door_id)
           c.append(
@@ -1402,7 +1584,12 @@
               e = node("button", undefined, "row");
             e.append(
               node("strong", p.name),
-              node("span", m.categories[p.cat] + " · " + lengthLabel(p.length)),
+              node(
+                "span",
+                m.categories[p.cat] +
+                  " · " +
+                  lengthLabel(tab === "zones" ? zoneDest(i)?.[0] : p.length),
+              ),
             );
             e.onclick = () => {
               after = false;
@@ -1412,7 +1599,10 @@
           });
           $("count").textContent = "Найдено мест: " + fmt(ids.length);
         }
-        if (visible < (tab === "place" ? ids.length : m.repairs.length))
+        if (
+          visible <
+          (tab === "place" || tab === "zones" ? ids.length : m.repairs.length)
+        )
           box.append(
             button("Показать ещё", () => {
               visible += 70;
@@ -1430,7 +1620,8 @@
             return (
               p.air <= rad &&
               (!cat || p.cat === cat) &&
-              (!$("known").checked || p.length != null) &&
+              (!$("known").checked ||
+                (tab === "zones" ? !!zoneDest(i) : p.length != null)) &&
               (!q ||
                 (p.name + " " + p.address)
                   .toLowerCase()
@@ -1445,16 +1636,34 @@
         draw();
       }
       function changeTab(mode) {
+        if (tab === "help" && mode !== "help") clearLocation();
+        clearCard();
+        alternate = [];
         tab = mode;
+        for (const [name, id] of [
+          ["zones", "zonePane"],
+          ["services", "servicesPane"],
+          ["help", "helpPane"],
+        ]) {
+          $(name + "Tab").setAttribute("aria-pressed", mode === name);
+          $(id).hidden = mode !== name;
+        }
         $("placesTab").setAttribute("aria-pressed", mode === "place");
         $("repairTab").setAttribute("aria-pressed", mode === "repair");
-        $("filters").hidden = mode !== "place";
+        $("filters").hidden = mode !== "place" && mode !== "zones";
         $("budgetTab").setAttribute("aria-pressed", mode === "budget");
         $("metroTab").setAttribute("aria-pressed", mode === "metro");
         $("repairInfo").hidden = mode !== "repair";
         $("budgetPane").hidden = mode !== "budget";
         $("metroPane").hidden = mode !== "metro";
-        if (mode === "budget") calculateBudget();
+        if (mode === "help") {
+          $("results").replaceChildren();
+          $("count").textContent = "";
+        } else if (mode === "services") listServices();
+        else if (mode === "zones") {
+          updateProfile();
+          filter();
+        } else if (mode === "budget") calculateBudget();
         else if (mode === "metro") filterMetro();
         else filter();
         overview();
@@ -1514,7 +1723,11 @@
         if (!click) return;
         const x = e.offsetX,
           y = e.offsetY;
-        if (tab === "place") {
+        if (tab === "help") {
+          if (pickingPoint) useMapPoint(world(x, y));
+        } else if (tab === "zones" || tab === "services") {
+          accessClick(x, y);
+        } else if (tab === "place") {
           let hit = clusters.find(
             (v) => Math.hypot(v.x - x, v.y - y) < v.size + 3,
           );
@@ -1562,9 +1775,10 @@
         draw();
       }
       __PLANNING_UI__;
+      __ACCESS_UI__;
       new ResizeObserver(resize).observe(cv);
       resize();
-      filter();
+      changeTab("zones");
       $("loading").hidden = true;
     })().catch((err) => {
       $("loading").textContent =
