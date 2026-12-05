@@ -1,6 +1,12 @@
-const planner = new RepairPlanner(m.planning);
-const pm = m.planning,
+const pilotPlanner = new RepairPlanner(m.planning),
   metro = m.metro;
+const cityPlanner = new CityRepairPlanner(m.cityCalc);
+let planner = cityPlanner,
+  pm = m.cityCalc,
+  budgetRepairs = m.cityCalc.repairs,
+  budgetPlaces = pm.places;
+let cityFunded = null;
+
 const nfmt = (v, digits = 0) =>
   v.toLocaleString("ru-RU", { maximumFractionDigits: digits });
 const roubles = (v) => nfmt(v) + " ₽",
@@ -75,7 +81,7 @@ function budgetCard(j) {
   clearCard();
   repair = j;
   const { s, costs, details, plan } = currentPlan,
-    a = m.repairs[j],
+    a = budgetRepairs[j],
     c = openCard();
   c.append(node("small", "Точка ремонта · " + a.osm), node("h2", a.landmark));
   if (funded.includes(j)) {
@@ -129,6 +135,26 @@ function budgetCard(j) {
   ]);
 }
 function calculateBudget() {
+  if (cityBudget() && !cityPlanner.homeNet) {
+    $("budgetOut").textContent = "Загружаем городской расчёт…";
+    $("results").replaceChildren();
+    $("count").textContent = "";
+    loadHome()
+      .then(() => {
+        if (tab === "budget" && cityBudget()) calculateBudget();
+      })
+      .catch((e) => {
+        $("budgetOut").textContent =
+          "Не удалось загрузить расчёт: " + e.message;
+      });
+    return;
+  }
+
+  $("budgetArea").textContent =
+    fmt(pm.cells.length) +
+    " жилых ячеек · " +
+    fmt(pm.gates.length) +
+    " точек ремонта";
   const s = assumptions(),
     out = $("budgetOut");
   out.replaceChildren();
@@ -140,14 +166,16 @@ function calculateBudget() {
   currentPlan = null;
   if (!s) {
     out.append(node("p", "Проверьте значения в полях расчёта.", "note"));
+    if (cityBudget()) cityFunded = [];
     draw();
     return;
   }
-  const costs = pm.gates.map((_, i) => overrides.get(i) ?? s.cost);
+  const costs = pm.gates.map((_, i) => overrides.get(pm.gates[i]) ?? s.cost);
   const plan = planner.plan(s.budget, costs),
     details = planner.evaluate(plan.ids, true, s.threshold);
   currentPlan = { s, costs, plan, details };
   funded = plan.ids;
+  if (cityBudget()) cityFunded = funded.slice();
   influence = details.cells;
   out.append(
     node("h2", "План ремонта"),
@@ -171,6 +199,13 @@ function calculateBudget() {
     ),
     summaryBox("чел.-ч за неделю", nfmt(hours(details, s), 1)),
   );
+  if (cityBudget())
+    kpis.append(
+      summaryBox(
+        "впервые смогут добраться хотя бы до одного типа услуг",
+        "≈ " + approx(details.newPeople * s.share),
+      ),
+    );
   out.append(
     kpis,
     node(
@@ -195,7 +230,7 @@ function calculateBudget() {
   out.append(
     node(
       "p",
-      "От вашей точки достижимо " +
+      "От исходной точки проекта достижимо " +
         fmt(pm.home_reachable) +
         " → " +
         fmt(pm.home_reachable + details.home.opened) +
@@ -258,11 +293,11 @@ function calculateBudget() {
         saveKml(
           "План ремонта",
           funded.map((j, i) => ({
-            name: i + 1 + ". " + m.repairs[j].landmark,
-            point: m.repairs[j].point,
+            name: i + 1 + ". " + budgetRepairs[j].landmark,
+            point: budgetRepairs[j].point,
             note:
               "OSM " +
-              m.repairs[j].osm +
+              budgetRepairs[j].osm +
               " · " +
               roubles(costs[j]) +
               " · дополнительно " +
@@ -279,8 +314,10 @@ function calculateBudget() {
       ),
     );
   if (details.home.examples.length) {
-    const e = details.home.examples[0],
-      name = places[e.place].name;
+    const e =
+        (cityBudget() && details.home.examples.find((row) => row.old >= 0)) ||
+        details.home.examples[0],
+      name = budgetPlaces[e.place].name;
     out.append(
       node(
         "p",
@@ -294,16 +331,31 @@ function calculateBudget() {
         "note",
       ),
     );
+    if (cityBudget())
+      out.append(
+        button("Сравнить этот маршрут на карте", () => {
+          const item = cityData.places[e.place];
+          cityStart = { p: [0, 0], name: "Исходная точка проекта" };
+          cityEnd = { p: item.p, name: item.name, catalog: e.place };
+          $("cityProfile").value = "normal";
+          $("cityEndpoint").value = "end";
+          $("cityRepaired").checked = false;
+          startCityTab("zones");
+          loadWalking().then(() => {
+            if (cityRide()) renderRide(true);
+          });
+        }),
+      );
   }
   $("count").textContent = funded.length
     ? "Очередь работ и добавочный эффект"
     : "";
   const prefix = [];
-  let previous = planner.evaluate([], true, s.threshold);
+  let previous = planner.evaluate([], true, s.threshold, false);
   for (const [rank, i] of funded.entries()) {
     prefix.push(i);
-    const step = planner.evaluate(prefix, true, s.threshold),
-      a = m.repairs[i];
+    const step = planner.evaluate(prefix, true, s.threshold, false),
+      a = budgetRepairs[i];
     const row = node("button", undefined, "row");
     row.append(
       node("strong", rank + 1 + ". " + a.landmark),
@@ -331,25 +383,43 @@ function calculateBudget() {
 function updatePrice() {
   const j = Number($("costGate").value),
     v = $("price");
-  v.value = overrides.get(j) ?? "";
+  v.value = overrides.get(pm.gates[j]) ?? "";
   v.placeholder = $("unitCost").value;
 }
-for (const [i, r] of m.repairs.entries()) {
-  let o = node("option", r.landmark + " · " + r.osm);
-  o.value = i;
-  $("costGate").append(o);
+function budgetMenu() {
+  $("costGate").replaceChildren();
+  for (const [i, r] of budgetRepairs.entries()) {
+    let o = node("option", r.landmark + " · " + r.osm);
+    o.value = i;
+    $("costGate").append(o);
+  }
+  updatePrice();
 }
+budgetMenu();
+$("budgetScope").onchange = () => {
+  const full = cityBudget();
+  planner = full ? cityPlanner : pilotPlanner;
+  pm = planner.m;
+  budgetRepairs = full ? pm.repairs : m.repairs;
+  budgetPlaces = full ? pm.places : places;
+  funded = [];
+  influence = [];
+  currentPlan = null;
+  budgetMenu();
+  changeTab("budget");
+};
 $("costGate").onchange = updatePrice;
 $("price").oninput = () => {
   const j = Number($("costGate").value),
     v = $("price");
-  if (v.value === "") overrides.delete(j);
-  else if (v.checkValidity()) overrides.set(j, v.valueAsNumber);
+  if (v.value === "") overrides.delete(pm.gates[j]);
+  else if (v.checkValidity()) overrides.set(pm.gates[j], v.valueAsNumber);
   else {
     clearCard();
     funded = [];
     influence = [];
     currentPlan = null;
+    if (cityBudget()) cityFunded = [];
     $("budgetOut").textContent = "Проверьте индивидуальную стоимость.";
     $("results").replaceChildren();
     $("count").textContent = "";

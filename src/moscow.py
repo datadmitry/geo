@@ -1104,7 +1104,17 @@ def attach_extra_sources(data):
 def make_page(data):
     with gzip.open(ROOT / "data/moscow-city/atlas.json.gz") as f:
         data["city"] = json.load(f)
+    calc = ROOT / "data/moscow-calculation"
+    with gzip.open(calc / "model.json.gz") as f:
+        data["cityCalc"] = json.load(f)
     template = (ROOT / "src/map.html").read_text()
+    for key, name in [
+        ("__CITY_NETWORK__", "network.bin.gz"),
+        ("__CITY_HOME__", "home.bin.gz"),
+    ]:
+        template = template.replace(
+            key, base64.b64encode((calc / name).read_bytes()).decode()
+        )
     packed = base64.b64encode(
         gzip.compress(
             json.dumps(
@@ -1118,6 +1128,8 @@ def make_page(data):
         ("__PLANNING_UI__", "planning-ui.js"),
         ("__ACCESS_UI__", "access-ui.js"),
         ("__CITY_UI__", "city-ui.js"),
+        ("__CITY_SOLVER__", "city-solver.js"),
+        ("__CALC_UI__", "city-calculation-ui.js"),
     ):
         template = template.replace(token, (ROOT / "src" / name).read_text())
     page = OUT / "map.html"

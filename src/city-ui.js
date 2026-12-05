@@ -82,12 +82,13 @@ function cityCard(i) {
     node("p", city.lines[st.line].name),
   );
   const doors = st.entrance_ids.map((id) => doorIndex.get(id)).filter(Boolean);
-  const positives = doors.filter(
+  const eligibleDoors = doors.filter(
     (d) =>
-      d.wheelchair === "yes" &&
+      !["no", "assisted"].includes(d.wheelchair) &&
       !["no", "private", "permit"].includes(d.access) &&
       !["exit", "service", "emergency", "no"].includes(d.entrance),
   );
+  const positives = eligibleDoors.filter((d) => d.wheelchair === "yes");
   c.append(
     node(
       "p",
@@ -123,6 +124,59 @@ function cityCard(i) {
     }
     c.append(div);
   }
+  c.append(
+    button("Путь к станции", () => {
+      const inside = !st.outside_mkad;
+      if (!inside) {
+        c.append(
+          node(
+            "p",
+            "Станция за границей уличного расчёта внутри МКАД.",
+            "note",
+          ),
+        );
+        return;
+      }
+      const insideDoors = eligibleDoors.filter((d) => cityInside(d.p));
+      if (!insideDoors.length) {
+        c.append(
+          node(
+            "p",
+            "Не найден связанный уличный вход внутри МКАД без явного запрета на самостоятельный вход.",
+            "note",
+          ),
+        );
+        return;
+      }
+      loadWalking().then(() => {
+        if (tab !== "city" || cityStation !== i) return;
+        const reachable = insideDoors.filter((d) => cityGraph.nearest(d.p));
+        if (!reachable.length) {
+          c.append(
+            node(
+              "p",
+              "До связанного уличного входа нет привязки в пределах 40 м.",
+              "note",
+            ),
+          );
+          return;
+        }
+        const cost = (d) =>
+          Math.hypot(d.p[0] - cityStart.p[0], d.p[1] - cityStart.p[1]);
+        reachable.sort(
+          (a, b) =>
+            Number(b.wheelchair === "yes") - Number(a.wheelchair === "yes") ||
+            cost(a) - cost(b),
+        );
+        const door = reachable[0];
+        startCityTab("zones");
+        chooseCityEnd(
+          door.p,
+          st.name + " · уличный вход " + (door.ref || "OSM " + door.osm_node),
+        );
+      });
+    }),
+  );
   const [x, y] = st.p;
   fit([[x - 1150, y - 850], [x + 1150, y + 850], ...doors.map((v) => v.p)]);
 }
@@ -160,7 +214,7 @@ function getCityPaths() {
 function paintCity() {
   if (!W || !k) return;
   const paths = getCityPaths(),
-    refs = selectedRefs();
+    refs = tab === "city" ? selectedRefs() : [];
   ctx.fillStyle = "#eff1ed";
   ctx.fillRect(0, 0, W, H);
   ctx.save();
@@ -199,6 +253,11 @@ function paintCity() {
     ctx.stroke(paths.rails[ref]);
   }
   ctx.restore();
+  if (cityCalculation()) {
+    paintCalculation();
+    cityScale();
+    return;
+  }
   let labels = [];
   for (const i of cityRows) {
     const s = city.stations[i],
@@ -237,6 +296,9 @@ function paintCity() {
     }
   }
   circle([0, 0], 4, "#234f42", "#fff", 1);
+  cityScale();
+}
+function cityScale() {
   const unit =
     [50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000]
       .filter((n) => n * k < Math.min(115, W * 0.25))

@@ -1,0 +1,251 @@
+{
+  "reference_latlon": [
+    55.639864,
+    37.500928
+  ],
+  "assumptions": {
+    "price_per_curb_rub": 250000,
+    "share": 0.01,
+    "trips_one_way_per_week": 5,
+    "speed_kmh": 3,
+    "within_minutes": 15
+  },
+  "scenarios": [
+    {
+      "budget_rub": 0,
+      "spent_rub": 0,
+      "works": [],
+      "estimated_people_with_new_service": 0,
+      "estimated_people_with_shorter_paths": 0,
+      "estimated_person_hours_per_week": 0,
+      "gained_15min_access": {
+        "med": 0,
+        "pharm": 0,
+        "food": 0,
+        "bank": 0,
+        "gov": 0,
+        "social": 0
+      },
+      "reference_shorter": 0,
+      "reference_newly_reachable": 0,
+      "route": null
+    },
+    {
+      "budget_rub": 250000,
+      "spent_rub": 250000,
+      "works": [
+        {
+          "osm": "4397166692",
+          "near": "проектируемый проезд № 5074",
+          "latlon": [
+            55.8097615,
+            37.8365317
+          ]
+        }
+      ],
+      "estimated_people_with_new_service": 12.01,
+      "estimated_people_with_shorter_paths": 0,
+      "estimated_person_hours_per_week": 0,
+      "gained_15min_access": {
+        "med": 0,
+        "pharm": 11.7,
+        "food": 12.01,
+        "bank": 0,
+        "gov": 0,
+        "social": 0
+      },
+      "reference_shorter": 0,
+      "reference_newly_reachable": 2,
+      "route": {
+        "osm": "n3738737305",
+        "name": "Кафе и рестораны",
+        "destination_latlon": [
+          55.8105739,
+          37.8380026
+        ],
+        "before_m": null,
+        "after_m": 32995.1
+      }
+    },
+    {
+      "budget_rub": 500000,
+      "spent_rub": 500000,
+      "works": [
+        {
+          "osm": "4397166692",
+          "near": "проектируемый проезд № 5074",
+          "latlon": [
+            55.8097615,
+            37.8365317
+          ]
+        },
+        {
+          "osm": "1623388088",
+          "near": "Шмитовский проезд",
+          "latlon": [
+            55.7553173,
+            37.5341879
+          ]
+        }
+      ],
+      "estimated_people_with_new_service": 12.01,
+      "estimated_people_with_shorter_paths": 71.78,
+      "estimated_person_hours_per_week": 24.06,
+      "gained_15min_access": {
+        "med": 0,
+        "pharm": 11.7,
+        "food": 13.37,
+        "bank": 0,
+        "gov": 0,
+        "social": 0
+      },
+      "reference_shorter": 195,
+      "reference_newly_reachable": 2,
+      "route": {
+        "osm": "w147998249",
+        "name": "Парки и отдых",
+        "destination_latlon": [
+          55.7540551,
+          37.5344042
+        ],
+        "before_m": 19373.2,
+        "after_m": 18057
+      }
+    },
+    {
+      "budget_rub": 1000000,
+      "spent_rub": 1000000,
+      "works": [
+        {
+          "osm": "4397166692",
+          "near": "проектируемый проезд № 5074",
+          "latlon": [
+            55.8097615,
+            37.8365317
+          ]
+        },
+        {
+          "osm": "1623388088",
+          "near": "Шмитовский проезд",
+          "latlon": [
+            55.7553173,
+            37.5341879
+          ]
+        },
+        {
+          "osm": "4866656229",
+          "near": "улица Красного Маяка",
+          "latlon": [
+            55.610662,
+            37.6055913
+          ]
+        },
+        {
+          "osm": "2130668188",
+          "near": "улица Свободы",
+          "latlon": [
+            55.8349747,
+            37.4542655
+          ]
+        }
+      ],
+      "estimated_people_with_new_service": 12.01,
+      "estimated_people_with_shorter_paths": 471.24,
+      "estimated_person_hours_per_week": 67.194,
+      "gained_15min_access": {
+        "med": 63.16,
+        "pharm": 11.7,
+        "food": 13.37,
+        "bank": 2.51,
+        "gov": 9.94,
+        "social": 0
+      },
+      "reference_shorter": 1464,
+      "reference_newly_reachable": 2,
+      "route": {
+        "osm": "w147998249",
+        "name": "Парки и отдых",
+        "destination_latlon": [
+          55.7540551,
+          37.5344042
+        ],
+        "before_m": 19373.2,
+        "after_m": 18057
+      }
+    }
+  ],
+  "coverage_examples": [
+    {
+      "area": "north",
+      "from": "w49260521",
+      "to": "n9680652344",
+      "origin_latlon": [
+        55.8793026,
+        37.5814905
+      ],
+      "destination_latlon": [
+        55.8870819,
+        37.602607
+      ],
+      "metres": 1986.1
+    },
+    {
+      "area": "east",
+      "from": "n5563598120",
+      "to": "n2473261161",
+      "origin_latlon": [
+        55.7929576,
+        37.7962298
+      ],
+      "destination_latlon": [
+        55.8032696,
+        37.7983213
+      ],
+      "metres": 1370.5
+    },
+    {
+      "area": "west",
+      "from": "n11782521419",
+      "to": "n13985080575",
+      "origin_latlon": [
+        55.7192318,
+        37.4011281
+      ],
+      "destination_latlon": [
+        55.731207,
+        37.4130157
+      ],
+      "metres": 2701.7
+    },
+    {
+      "area": "south",
+      "from": "n6944679421",
+      "to": "n9214280003",
+      "origin_latlon": [
+        55.5936961,
+        37.6568729
+      ],
+      "destination_latlon": [
+        55.6061113,
+        37.659346
+      ],
+      "metres": 1963.9
+    }
+  ],
+  "central_example": {
+    "origin_latlon": [
+      55.7532,
+      37.6177
+    ],
+    "destination_osm": "n7011710226",
+    "destination_latlon": [
+      55.7563353,
+      37.625045
+    ],
+    "lengths_m": {
+      "normal": 2458.3,
+      "careful": 2702.6,
+      "verified": null
+    }
+  }
+}

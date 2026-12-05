@@ -267,6 +267,7 @@ function serviceCard(v, zoomTo) {
     external("Правило или исходная отметка", v.url),
     node("p", "Источник сверён 5 декабря 2026 г.", "note"),
     button("Построить подход", () => {
+      $("rideScope").value = "pilot";
       changeTab("zones");
       zoneTrip(v.place, true);
     }),

@@ -1,0 +1,37 @@
+{
+  "osm": {
+    "attribution": "© OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "timestamp": "2026-12-04T21:21:30Z",
+    "file": "../moscow-city/inside-mkad.osm.pbf",
+    "sha256": "3676d1d8020f995c86fac34dec12a08416603a4dcad76be5eabcbcaf5197262e"
+  },
+  "population": {
+    "attribution": "European Commission, Joint Research Centre, GHS-POP R2023A, epoch 2020",
+    "source": "https://jrc-ghsl.s3.eu-central-1.amazonaws.com/ghs-pop/r2023a/4326/3asec/2020/GHS_POP_E2020_GLOBE_R2023A_4326_3ss_V1_0.tif",
+    "terms": "https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php"
+  },
+  "boundary": "../moscow-city/mkad.geojson",
+  "files": {
+    "network.bin.gz": {
+      "bytes": 10319407,
+      "sha256": "39d2af489c5e3300e5d045d6369c58ab3696ddcc7d866926dd4b1805f1210b5a"
+    },
+    "model.json.gz": {
+      "bytes": 3560680,
+      "sha256": "2825cba00695e85ac2e51ed5ae0513a20bf54ee796ac32b0b1cdce86fd81d58c"
+    },
+    "home.bin.gz": {
+      "bytes": 3712510,
+      "sha256": "7ae339decfa79bb662b5ccaa426ab089478e04fb21d786de383ff8fd56f3002b"
+    },
+    "population.json.gz": {
+      "bytes": 227512,
+      "sha256": "093cd757bd1902c021de5141403237902ddf6a203a6dc3b5c59d48a028834418"
+    },
+    "summary.json": {
+      "bytes": 943,
+      "sha256": "12a4938b368217a6ee1cca319da7d56650279f48077f66831bd83aca953b2438"
+    }
+  }
+}

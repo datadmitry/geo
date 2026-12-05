@@ -531,6 +531,8 @@
             Пунктир обозначает МКАД. Линии транспорта продолжаются до конечных
             за кольцом.
           </p>
+          <button id="toCityRide">Рассчитать проходимость</button>
+          <button id="toCityBudget">Рассчитать бюджет</button>
           <label
             >Транспорт<select class="field" id="cityMode">
               <option value="metro">Метро</option>
@@ -552,8 +554,8 @@
             МКАД</label
           >
           <p class="note">
-            Здесь показана география всей сети. Расчёт проходимости и ремонта
-            доступен для пилота у исходной точки.
+            Внутри МКАД доступны городские расчёты проходимости и бюджета. Сеть
+            рельсового транспорта показана до конечных за кольцом.
           </p>
           <p class="note">
             <a
@@ -564,31 +566,99 @@
           </p>
         </div>
         <div id="zonePane" hidden>
-          <h2>До ремонта</h2>
-          <div class="palette" aria-label="Легенда">
-            <span style="--sw: #c73642">Нет проезда от старта</span>
-            <span style="--sw: #e0a715">Трудный участок</span>
-            <span style="--sw: #16804b">Проезд проверен</span>
-            <span style="--sw: #b7419d">Нужна помощь</span>
-            <span style="--sw: #84909a">Данных мало</span>
-          </div>
           <label
-            >Условия маршрута<select class="field" id="rideProfile">
-              <option value="careful">Объезжать трудные участки</option>
-              <option value="normal">Допускать трудные участки</option>
-              <option value="verified">Только проверенные участки</option>
+            >Территория расчёта<select class="field" id="rideScope">
+              <option value="city">Москва внутри МКАД</option>
+              <option value="pilot">Пилот · 10 км</option>
             </select></label
           >
-          <p class="note" id="profileInfo"></p>
-          <button id="sampleRoute">Пример · Аптека 57</button>
-          <label class="check"
-            ><input type="checkbox" id="assistOverlay" />Показать посадку с
-            помощью водителя</label
-          >
-          <p class="note">
-            Выберите место ниже или нажмите на участок карты, чтобы узнать
-            причину цвета. Полосы в квадрате 100 м показывают смесь участков.
-          </p>
+          <div id="cityRidePane">
+            <h2>Проходимость маршрута</h2>
+            <div class="palette">
+              <span style="--sw: #c73642">Закрыто или нет пути от старта</span
+              ><span style="--sw: #d39b00">Трудно</span
+              ><span style="--sw: #16804b">Проверено</span
+              ><span style="--sw: #83909a">Мало данных</span
+              ><span style="--sw: #b73b9b">С помощью</span>
+            </div>
+            <label
+              >Условия проезда<select class="field" id="cityProfile">
+                <option value="careful">Объезжать трудные участки</option>
+                <option value="normal">Допускать трудные участки</option>
+                <option value="verified">Только проверенные участки</option>
+              </select></label
+            >
+            <label class="check"
+              ><input type="checkbox" id="cityRepaired" />Применить городской
+              план ремонта</label
+            >
+            <p class="note" id="ridePlanLabel"></p>
+            <p id="cityEndpoints"></p>
+            <output id="cityRideStatus" aria-live="polite"></output>
+            <button id="cityExample">Пример · центр Москвы</button>
+            <label
+              >Выбираю<select id="cityEndpoint" class="field">
+                <option value="end">Куда</option>
+                <option value="start">Откуда</option>
+              </select></label
+            >
+            <button id="pickCityPoint">Указать на карте</button>
+            <button id="originReset">Вернуть исходный старт</button>
+            <details>
+              <summary>Ввести координаты</summary>
+              <label
+                >Широта, долгота<input
+                  class="field"
+                  id="cityCoord"
+                  placeholder="55.753200, 37.617700" /></label
+              ><button id="useCityCoord">Использовать точку</button>
+            </details>
+            <label
+              >Тип места<select class="field" id="cityPoiCat">
+                <option value="">Все категории</option>
+              </select></label
+            >
+            <input
+              type="search"
+              class="field"
+              id="cityPoiQuery"
+              aria-label="Поиск городского места"
+              placeholder="Найти место по названию"
+            />
+            <p class="note">
+              Выберите место из списка или укажите точку. Нажмите на линию при
+              увеличении, чтобы проверить источник. Серые линии допускаются в
+              двух обычных профилях. В городском срезе нет участков с
+              датированным подтверждением проезда.
+            </p>
+          </div>
+          <div id="districtRide">
+            <h2>До ремонта</h2>
+            <div class="palette" aria-label="Легенда">
+              <span style="--sw: #c73642">Нет проезда от старта</span>
+              <span style="--sw: #e0a715">Трудный участок</span>
+              <span style="--sw: #16804b">Проезд проверен</span>
+              <span style="--sw: #b7419d">Нужна помощь</span>
+              <span style="--sw: #84909a">Данных мало</span>
+            </div>
+            <label
+              >Условия маршрута<select class="field" id="rideProfile">
+                <option value="careful">Объезжать трудные участки</option>
+                <option value="normal">Допускать трудные участки</option>
+                <option value="verified">Только проверенные участки</option>
+              </select></label
+            >
+            <p class="note" id="profileInfo"></p>
+            <button id="sampleRoute">Пример · Аптека 57</button>
+            <label class="check"
+              ><input type="checkbox" id="assistOverlay" />Показать посадку с
+              помощью водителя</label
+            >
+            <p class="note">
+              Выберите место ниже или нажмите на участок карты, чтобы узнать
+              причину цвета. Полосы в квадрате 100 м показывают смесь участков.
+            </p>
+          </div>
         </div>
         <div id="servicesPane" hidden>
           <h2>Социальное такси и сопровождение</h2>
@@ -702,7 +772,14 @@
           >
         </div>
         <div id="budgetPane" hidden>
+          <label
+            >Территория бюджета<select class="field" id="budgetScope">
+              <option value="city">Москва внутри МКАД</option>
+              <option value="pilot">Пилот · 10 км</option>
+            </select></label
+          >
           <h2>Бюджет ремонта</h2>
+          <p id="budgetArea" class="note"></p>
           <p class="note">
             Расчёт допускает трудные и непроверенные участки пешеходной сети.
           </p>
@@ -730,7 +807,8 @@
             /></label>
           </div>
           <p class="note">
-            Район расчёта — 10 км. Цены заданы для примера. Введите свою смету.
+            Цены заданы для примера. Для сравнения вариантов можно ввести смету
+            каждого съезда.
           </p>
           <details>
             <summary>Сметы отдельных точек</summary>
@@ -924,6 +1002,13 @@
   </main>
   <script>
     __PLANNER_JS__;
+    __CITY_SOLVER__;
+  </script>
+  <script type="application/octet-stream" id="networkBytes">
+    __CITY_NETWORK__
+  </script>
+  <script type="application/octet-stream" id="homeBytes">
+    __CITY_HOME__
   </script>
   <script type="application/octet-stream" id="payload">
     __PACKED_DATA__
@@ -1067,6 +1152,7 @@
         draw();
       }
       function overview() {
+        if (cityCalculation()) return fit(city.ring);
         if (tab === "city") return cityOverview();
         cx = cy = 0;
         k = (Math.min(W, H) * 0.46) / (tab === "place" ? rad : 10000);
@@ -1106,7 +1192,7 @@
         }
       }
       function paint() {
-        if (tab === "city") return paintCity();
+        if (tab === "city" || cityCalculation()) return paintCity();
         if (!W || !k) return;
         ctx.fillStyle = "#e9ece4";
         ctx.fillRect(0, 0, W, H);
@@ -1415,6 +1501,7 @@
         );
         c.append(
           button("Выбрать проходимость маршрута", () => {
+            $("rideScope").value = "pilot";
             changeTab("zones");
             zoneTrip(i, true);
           }),
@@ -1694,25 +1781,38 @@
         }
         $("placesTab").setAttribute("aria-pressed", mode === "place");
         $("repairTab").setAttribute("aria-pressed", mode === "repair");
-        $("filters").hidden = mode !== "place" && mode !== "zones";
+        $("filters").hidden =
+          mode !== "place" && (mode !== "zones" || cityRide());
+        $("cityRidePane").hidden = !cityRide();
+        $("districtRide").hidden = cityRide();
         $("budgetTab").setAttribute("aria-pressed", mode === "budget");
         $("metroTab").setAttribute("aria-pressed", mode === "metro");
         $("repairInfo").hidden = mode !== "repair";
         $("budgetPane").hidden = mode !== "budget";
         $("metroPane").hidden = mode !== "metro";
         document.querySelector("aside h1").textContent =
-          mode === "city" ? "Город и транспорт" : "Маршруты от точки";
+          mode === "city"
+            ? "Город и транспорт"
+            : cityCalculation()
+              ? "Расчёты по Москве"
+              : "Маршруты от точки";
         document.querySelector("aside section .muted").textContent =
-          (mode === "city" ? "Москва и область" : "Юго-запад Москвы") +
-          " · срез данных на 5 декабря 2026";
+          (mode === "city"
+            ? "Москва и область"
+            : cityCalculation()
+              ? "Москва внутри МКАД"
+              : "Юго-запад Москвы") + " · срез данных на 5 декабря 2026";
         $("cityKey").textContent =
-          mode === "city" ? "МКАД · Москва" : "Старт · Москва";
-        $("pilotLayers").hidden = mode === "city";
+          mode === "city" || cityCalculation()
+            ? "МКАД · Москва"
+            : "Старт · Москва";
+        $("pilotLayers").hidden = mode === "city" || cityCalculation();
         if (mode === "city") filterCity();
         else if (mode === "help") {
           $("results").replaceChildren();
           $("count").textContent = "";
         } else if (mode === "services") listServices();
+        else if (cityRide()) activateCityRide();
         else if (mode === "zones") {
           updateProfile();
           filter();
@@ -1745,7 +1845,10 @@
       $("compare").onclick = () => showRepair(0);
       function zoom(f, x = W / 2, y = H / 2) {
         let p = world(x, y);
-        k = Math.max(tab === "city" ? 0.001 : 0.012, Math.min(7, k * f));
+        k = Math.max(
+          tab === "city" || cityCalculation() ? 0.001 : 0.012,
+          Math.min(7, k * f),
+        );
         cx = p[0] - (x - W / 2) / k;
         cy = p[1] + (y - H / 2) / k;
         draw();
@@ -1776,7 +1879,8 @@
         if (!click) return;
         const x = e.offsetX,
           y = e.offsetY;
-        if (tab === "city") cityClick(x, y);
+        if (cityCalculation()) calculationClick(x, y);
+        else if (tab === "city") cityClick(x, y);
         else if (tab === "help") {
           if (pickingPoint) useMapPoint(world(x, y));
         } else if (tab === "zones" || tab === "services") {
@@ -1831,6 +1935,7 @@
       __PLANNING_UI__;
       __ACCESS_UI__;
       __CITY_UI__;
+      __CALC_UI__;
       new ResizeObserver(resize).observe(cv);
       resize();
       changeTab("zones");
